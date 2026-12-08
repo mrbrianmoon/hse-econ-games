@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Internship: Semester Review</title>
+<style>
+:root{--night:#0a1730;--night2:#12244a;--royal:#004AA0;--royal-d:#00357a;--red:#C8102E;--gray:#C6C8CE;--paper:#fbfaf6;--ink:#14213a;--mute:#566074;--line:#d9dce4;--lamp:#ffc94d;--ok:#12733a;--okbg:#e2f4e8;--nobg:#fdeaed;
+--disp:Georgia,'Times New Roman',serif;--body:"Trebuchet MS","Segoe UI",Verdana,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{background:linear-gradient(#0a1730,#1b3566 70%,#2a4a80) fixed;color:#fff;font-family:var(--body);font-size:17px;line-height:1.45;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+h1,h2,h3{font-family:var(--disp);margin:0;line-height:1.2;text-wrap:balance}
+.wrap{max-width:980px;margin:0 auto;padding:14px 16px 56px}
+.top{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.top .b{font-family:var(--disp);font-weight:bold;font-size:18px;margin-right:auto}
+.pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:7px 12px;font-size:14px;min-height:38px;display:inline-flex;align-items:center;gap:6px;color:#fff}
+.btn{border:0;border-radius:10px;background:var(--royal);color:#fff;font-weight:bold;padding:13px 20px;min-height:48px;box-shadow:0 3px 0 var(--royal-d)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--royal-d)}
+.btn.red{background:var(--red);box-shadow:0 3px 0 #8b0b20}.btn.red:active{box-shadow:0 1px 0 #8b0b20}
+.btn.line{background:#fff;color:var(--royal-d);box-shadow:inset 0 0 0 2px var(--royal)}
+.btn.sm{padding:8px 14px;min-height:42px;font-size:15px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.mid{justify-content:center}
+.paper{background:var(--paper);color:var(--ink);border-radius:12px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.paper h2{color:var(--royal-d);font-size:26px}
+.small{font-size:14px}.mute{color:var(--mute)}
+/* title */
+.hero{display:grid;grid-template-columns:1fr 300px;gap:34px;align-items:center;padding-top:20px}
+.hero h1{font-size:clamp(38px,7vw,66px)}
+.hero p{font-size:19px;max-width:34em;color:#dfe7f7}
+.inp{font:inherit;font-size:19px;padding:12px 14px;border-radius:10px;border:2px solid var(--line);width:100%;max-width:340px;color:var(--ink);background:#fff}
+/* tower */
+.tower{max-width:760px;margin:0 auto}
+.roof{height:18px;background:var(--gray);border-radius:6px 6px 0 0;margin:0 18px;position:relative}
+.roof:before{content:"";position:absolute;left:50%;bottom:18px;width:4px;height:34px;background:var(--gray)}
+.roof:after{content:"";position:absolute;left:calc(50% + 4px);bottom:32px;width:38px;height:20px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%)}
+.flr{display:grid;grid-template-columns:62px 1fr auto;gap:14px;align-items:center;width:100%;text-align:left;background:#e9edf5;color:var(--ink);border:0;border-bottom:6px solid #b9c1d1;padding:12px 16px;min-height:78px}
+.flr:hover{background:#fff}
+.flr .no{font-family:var(--disp);font-size:34px;font-weight:bold;color:var(--royal);text-align:center}
+.flr b{font-size:19px;font-family:var(--disp);display:block}
+.flr span.s{font-size:14px;color:var(--mute)}
+.flr.board{background:var(--royal-d);color:#fff;border-bottom-color:var(--red)}.flr.board:hover{background:var(--royal)}.flr.board .no,.flr.board span.s{color:#fff}
+.win{display:flex;gap:6px}.win i{width:30px;height:40px;background:#5c6b88;border:3px solid #fff;box-shadow:0 0 0 1px #9aa5ba;display:block}
+.win i.on{background:var(--lamp);box-shadow:0 0 0 1px #c99a26,0 0 14px rgba(255,201,77,.8)}
+.ground{height:14px;background:#2c3a55;border-radius:0 0 6px 6px}
+.legend{max-width:760px;margin:12px auto;font-size:14px;color:#dfe7f7}
+/* floor */
+.stages{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.stage{background:#fff;border:2px solid var(--line);border-radius:12px;padding:16px;text-align:left;color:var(--ink);min-height:126px;display:flex;flex-direction:column}
+.stage:hover{border-color:var(--royal)}
+.stage b{font-family:var(--disp);font-size:20px}.stage .st{margin-top:auto;padding-top:8px;font-size:14px;font-weight:bold;color:var(--mute)}.stage .st.ok{color:var(--ok)}
+.stage.extra{border-style:dashed}
+/* tasks */
+.bar{height:10px;background:rgba(255,255,255,.2);border-radius:6px;overflow:hidden;margin:0 0 14px}.bar i{display:block;height:100%;background:var(--lamp);transition:width .3s}
+.q{font-size:20px;font-weight:bold;margin:8px 0 14px;max-width:44em}
+.opts{display:grid;gap:9px}
+.opt{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px;min-height:50px;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--royal)}
+.opt .k{width:32px;height:32px;border-radius:50%;border:2px solid var(--royal);display:grid;place-items:center;font-weight:bold;color:var(--royal-d)}
+.opt.sel{border-color:var(--royal);background:#e8f0fc}.opt.sel .k{background:var(--royal);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.right .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--red);background:var(--nobg)}.opt.wrong .k{background:var(--red);border-color:var(--red);color:#fff}
+.opt.gone{opacity:.3}
+.fb{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:16px}.fb.ok{background:var(--okbg);color:#0b5128}.fb.no{background:var(--nobg);color:#7d0a1c}.fb.tip{background:#fff3d1;color:#553f00}
+.fb:empty{display:none}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.bin{background:#fff;border:3px solid var(--royal);border-radius:12px;min-height:74px;font-weight:bold;padding:10px;color:var(--royal-d)}.bin:hover{background:#e8f0fc}
+.card{background:#fff;border:2px solid var(--line);border-left:8px solid var(--red);border-radius:10px;font-size:22px;padding:24px 18px;text-align:center;font-weight:bold;min-height:88px}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-8px)}60%{transform:translateX(7px)}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.col{display:grid;gap:9px;align-content:start}
+.chip{background:#fff;border:2px solid var(--royal);border-radius:10px;padding:10px 12px;min-height:54px;text-align:left;color:var(--ink)}
+.chip.sel{background:var(--royal);color:#fff}.chip.done{border-color:var(--ok);background:var(--okbg);color:#0b5128}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.slot{border:2px dashed #7c879c;border-radius:10px;min-height:50px;background:#fff;padding:8px 10px;color:var(--mute);text-align:center}.slot.full{border:2px solid var(--ok);background:var(--okbg);color:#0b5128;font-weight:bold}
+.prow{display:grid;grid-template-columns:220px 1fr;gap:12px;align-items:center;margin-bottom:9px}
+.memo{font-size:21px;line-height:2.1;background:#fff;border:2px solid var(--line);border-radius:10px;padding:16px}
+.w{background:none;border:0;border-bottom:2px dotted #9aa5ba;padding:2px 3px;margin:0 2px;border-radius:4px}.w:hover{background:#fff3d1}.w.hit{background:#ffd7dd;text-decoration:line-through}
+.gwrap{max-width:600px;margin:0 auto}.gwrap svg{width:100%;height:auto;display:block;background:#fff;border:2px solid var(--line);border-radius:10px;touch-action:none;-webkit-user-select:none;user-select:none}
+.fig{max-width:460px;margin:0 auto 12px}.fig svg{width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.flow{position:relative;max-width:680px;margin:0 auto;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:10px;align-items:center;text-align:center;font-size:15px}
+.flow .box{background:var(--royal);color:#fff;border-radius:10px;padding:24px 6px;font-weight:bold;font-size:17px}
+.flow .arr{color:var(--mute)}
+.bl{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;width:100%;background:#fff;border:2px solid var(--line);border-radius:9px;padding:9px 12px;min-height:46px;text-align:left;color:var(--ink);margin-bottom:6px}.bl.cut{opacity:.55;text-decoration:line-through}.bl em{font-style:normal;font-size:14px;color:var(--royal-d);font-weight:bold}
+table.d{border-collapse:collapse;margin:8px 0 14px;background:#fff}table.d td,table.d th{border:1px solid #aab2c2;padding:7px 14px;text-align:center}table.d th{background:#e8f0fc}
+ol.steps{padding-left:24px}ol.steps li{margin:9px 0}
+/* tests */
+.nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin-top:16px}
+.nav button{height:40px;border-radius:8px;border:2px solid var(--line);background:#fff;color:var(--ink);font-size:15px;position:relative}.nav button.a{background:#d7e5fa;border-color:var(--royal)}.nav button.cur{outline:3px solid var(--red)}.nav button.f:after{content:"";position:absolute;right:-3px;top:-3px;width:13px;height:13px;border-radius:50%;background:var(--red)}
+.sec{display:grid;grid-template-columns:210px 1fr 64px;gap:12px;align-items:center;margin:8px 0;font-size:15px}.sec .tr{height:14px;background:#e3e7ef;border-radius:7px;overflow:hidden}.sec .tr i{display:block;height:100%;background:var(--royal)}.sec .tr i.low{background:var(--red)}.sec b{text-align:right}
+.rv{border-top:1px solid var(--line);padding:12px 0}
+.kv{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:7px 0}.kv b{text-align:right}
+/* run */
+.runbox{position:relative;max-width:860px;margin:0 auto;border-radius:12px;overflow:hidden;border:3px solid var(--gray);background:#0a1730}
+#cv{display:block;width:100%;height:auto;touch-action:none;-webkit-user-select:none;user-select:none}
+.over{position:absolute;inset:0;background:rgba(8,18,40,.86);display:grid;place-items:center;text-align:center;padding:18px;overflow:auto;color:#fff}.paper .over h2{color:#fff}.over>div{max-width:560px}
+.modal{position:fixed;inset:0;background:rgba(5,12,28,.72);display:none;place-items:center;padding:16px;z-index:20}.modal.on{display:grid}.modal .paper{max-width:620px;width:100%;max-height:88vh;overflow:auto}
+dl dt{font-weight:bold;color:var(--royal-d);margin-top:9px}dl dd{margin:0}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.hero .art{display:none}.stages{grid-template-columns:1fr}.sec{grid-template-columns:130px 1fr 52px}.flr{grid-template-columns:40px 1fr;gap:8px 12px}.flr .win{grid-column:2}.win i{height:22px}.prow{grid-template-columns:1fr}.paper{padding:16px}.flow{font-size:13px;gap:6px}.flow .box{font-size:13px}.card{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="top" id="top"></div><main id="app"></main></div>
+<div class="modal" id="modal"><div class="paper" id="mbody"></div></div>
+<noscript><p style="padding:20px">This game needs JavaScript turned on.</p></noscript>
+<script>
+(function(){
+'use strict';
+/* Three 40-question practice tests. Every question has five choices (A-E).
+   Row: [unit, dok, stem, correct, [four wrong], why, figure?]
+   Units: 1 = Units 1 and 2, 2 = Unit 3, 3 = Unit 4, 4 = Unit 5, 5 = Unit 6, 6 = Unit 7 */
+var PRACTICE = [
+{ id: 1, name: 'Practice Test 1',
+  figs: {
+    ppc: { type: 'ppc', x: 'Bikes', y: 'Skateboards', xmax: 40, ymax: 70, pts: { A: [0, 60], B: [10, 55], C: [20, 45], D: [30, 25], E: [35, 0] }, F: [10, 30], G: [30, 50] },
+    sd: { type: 'sd', good: 'Hoodies', pmax: 70, qmax: 140, pstep: 10, qstep: 20, d: [140, -2], s: [-20, 2] },
+    cyc: { type: 'cycle' }
+  },
+  q: [
+  [1, 1, 'Which situation best shows scarcity?', 'A hospital has 10 open beds, but 14 patients need one.', ['A store marks down its winter coats in March.', 'A company hires its first employee.', 'A bakery throws away bread it could not sell.', 'A family pays for dinner with a gift card.'], 'Scarcity means there is not enough of a resource to meet every want or need.'],
+  [1, 2, 'Aisha has one free evening. She ranks her options in this order: a movie with friends, a $45 dog-sitting job, and cleaning her room. If she goes to the movie, what is her opportunity cost?', 'the $45 dog-sitting job', ['cleaning her room', 'only the price of the movie ticket', 'both the dog-sitting job and cleaning her room', 'nothing, because she chose what she wanted most'], 'Opportunity cost is only the next best option you give up, which is the dog-sitting job.'],
+  [1, 1, 'A paper mill uses water from a nearby river. The river is an example of which economic resource?', 'land', ['labor', 'physical capital', 'human capital', 'entrepreneurship'], 'Land means all natural resources, including water.'],
+  [1, 2, 'Use the Production Possibilities Curve. Which point cannot be produced with the country\'s current resources?', 'point G', ['point B', 'point C', 'point D', 'point F'], 'Points outside the curve, like G, are out of reach until the economy grows.', 'ppc'],
+  [1, 2, 'Use the Production Possibilities Curve. If the economy moves from point C to point D, what is the opportunity cost?', '20 skateboards', ['10 bikes', '25 skateboards', '30 bikes', '45 skateboards'], 'Skateboards fall from 45 to 25, so 20 skateboards are given up to gain 10 bikes.', 'ppc'],
+  [1, 3, 'In Country Z, the government owns every factory, sets every price, and assigns every job. This year, leaders announce that farmers may sell extra vegetables at prices the farmers choose. What does this change show?', 'a small step from a command economy toward a mixed economy', ['a complete switch from a command economy to a pure market economy', 'a move from a market economy to a command economy', 'a move from a traditional economy to a command economy', 'no change, because farmers set prices in every command economy'], 'The government still controls most decisions, but some market choice has been added. That mix is the start of a mixed economy.'],
+
+  [2, 2, 'The price of a concert T-shirt falls from $40 to $25, and fans buy more of them. This is an example of', 'an increase in quantity demanded.', ['an increase in demand.', 'a decrease in demand.', 'an increase in supply.', 'a decrease in quantity demanded.'], 'A change in the good\'s own price causes a movement along the curve, which is a change in quantity demanded.'],
+  [2, 2, 'Which event would shift the demand curve for pickleball paddles to the right?', 'More people take up pickleball after new courts open.', ['The price of paddles falls.', 'The cost of making paddles rises.', 'A paddle company goes out of business.', 'The price of pickleballs doubles.'], 'More buyers shift demand right. A lower paddle price only moves buyers along the curve.'],
+  [2, 2, 'The price of printers drops sharply. What most likely happens in the market for printer ink?', 'Demand for ink increases, because printers and ink are complements.', ['Demand for ink decreases, because printers and ink are complements.', 'Demand for ink increases, because printers and ink are substitutes.', 'Demand for ink decreases, because printers and ink are substitutes.', 'Supply of ink decreases, because printers cost less to buy.'], 'Complements are used together. Cheaper printers mean more printers sold and more ink demanded.'],
+  [2, 2, 'A store raises the price of one brand of gum by 20 percent, and sales of that brand fall by 60 percent. Demand for that brand is', 'elastic, because buyers responded strongly to the price change.', ['inelastic, because the price went up.', 'inelastic, because gum does not cost very much.', 'elastic, because price and quantity moved in the same direction.', 'impossible to describe without a supply curve.'], 'Quantity changed by more (60 percent) than price did (20 percent), so demand is elastic.'],
+  [2, 1, 'Use the supply and demand graph for hoodies. What are the equilibrium price and quantity?', '$40 and 60 hoodies', ['$60 and 40 hoodies', '$50 and 80 hoodies', '$50 and 40 hoodies', '$30 and 80 hoodies'], 'Equilibrium is where the curves cross: $40 and 60 hoodies.', 'sd'],
+  [2, 2, 'Use the supply and demand graph for hoodies. At a price of $50, there is', 'a surplus of 40 hoodies.', ['a shortage of 40 hoodies.', 'a surplus of 80 hoodies.', 'a shortage of 80 hoodies.', 'a surplus of 120 hoodies.'], 'At $50, quantity supplied is 80 and quantity demanded is 40. 80 - 40 = a surplus of 40.', 'sd'],
+  [2, 3, 'Wages rise for the workers who make sneakers. Nothing else changes. What happens in the market for sneakers?', 'Supply shifts left, so price rises and quantity falls.', ['Supply shifts left, so price falls and quantity falls.', 'Supply shifts right, so price falls and quantity rises.', 'Demand shifts left, so price falls and quantity falls.', 'Demand shifts right, so price rises and quantity rises.'], 'Higher input costs reduce supply. Less supply means a higher price and a lower quantity.'],
+  [2, 3, 'A new machine cuts the cost of making e-bikes. At the same time, high gas prices make more commuters want an e-bike. What can you conclude about the e-bike market?', 'Quantity will rise, but the change in price cannot be predicted.', ['Price will rise, but the change in quantity cannot be predicted.', 'Price and quantity will both rise for certain.', 'Price and quantity will both fall for certain.', 'Price will fall, and quantity will stay the same.'], 'Supply and demand both shift right. Both raise quantity, but they push price in opposite directions.'],
+
+  [3, 1, 'In which market structure do many sellers offer identical products, with no single seller able to control the price?', 'pure competition', ['monopolistic competition', 'oligopoly', 'natural monopoly', 'government monopoly'], 'Identical products and many sellers describe pure competition.'],
+  [3, 2, 'A few large companies make most of the breakfast cereal sold in the United States. When one raises its prices, the others often follow. This market is best described as', 'an oligopoly.', ['a natural monopoly.', 'pure competition.', 'monopolistic competition.', 'a government monopoly.'], 'A few large firms that watch each other closely form an oligopoly.'],
+  [3, 2, 'A drug company receives a patent on a new allergy medicine. What does the patent give the company?', 'the only right to sell that medicine for a limited time', ['the only right to sell that medicine forever', 'permission to fix prices with other drug companies', 'a price ceiling on the medicine', 'a guarantee that the medicine will earn a profit'], 'A patent creates a temporary government monopoly to reward invention.'],
+  [3, 3, 'The two largest office supply chains want to merge, and the government goes to court to stop them. Which reason best supports the government\'s case?', 'With less competition, the new company could raise prices.', ['The new company would lower its costs and its prices.', 'Every merger is illegal under antitrust laws.', 'The new company would have to pay higher wages.', 'Office supplies are a natural monopoly.'], 'Antitrust laws protect competition. Some mergers are allowed, but not those that give a firm too much market power.'],
+
+  [4, 2, 'Which purchase counts in this year\'s U.S. GDP?', 'a new dishwasher built this year in Ohio', ['a used car bought from a neighbor', 'steel that a carmaker buys to build new trucks', 'shoes made in Vietnam by a U.S. company', 'mowing your own lawn on a Saturday'], 'GDP counts new final goods and services produced inside the country this year.'],
+  [4, 2, 'A country\'s nominal GDP grew 9 percent this year, and prices rose 4 percent. About how much did real GDP change?', 'It rose 5 percent.', ['It rose 13 percent.', 'It rose 9 percent.', 'It fell 5 percent.', 'It did not change.'], 'Real growth is about nominal growth minus inflation: 9 - 4 = 5 percent.'],
+  [4, 1, 'Use the business cycle graph. Which labeled point is in a contraction?', 'point D', ['point A', 'point B', 'point C', 'point E'], 'A contraction is the stretch after the peak when real GDP is falling. Point D is on that downhill stretch.', 'cyc'],
+  [4, 2, 'A ski lodge lets its lift operators go every April and hires again every November. What type of unemployment is this?', 'seasonal', ['frictional', 'structural', 'cyclical', 'discouraged'], 'The work only exists during part of the year.'],
+  [4, 2, 'A city has 18,400 people with jobs and 1,600 people who are unemployed and looking for work. What is the unemployment rate?', '8 percent', ['1.6 percent', '8.7 percent', '16 percent', '92 percent'], 'Labor force = 18,400 + 1,600 = 20,000. Then 1,600 / 20,000 x 100 = 8 percent.'],
+  [4, 2, 'The CPI was 240 last year and is 252 this year. What is the inflation rate?', '5 percent', ['4.8 percent', '12 percent', '20 percent', '105 percent'], '(252 - 240) / 240 x 100 = 5 percent.'],
+  [4, 3, 'Real GDP has grown for three years. Unemployment is down to 3.8 percent, and inflation has climbed from 2 percent to 6 percent. Which conclusion is best supported?', 'The economy is late in an expansion, and rising prices are a main concern.', ['The economy is in a recession, and lost jobs are the main concern.', 'The economy is in a trough, and falling prices are the main concern.', 'The economy has stagflation, because output and prices are both falling.', 'The economy has deflation, because fewer people are unemployed.'], 'Strong growth and low unemployment fit a late expansion, and inflation is speeding up.'],
+
+  [5, 1, 'Lena saves $300 in a drawer so she can spend it on a trip next summer. Here, money is acting as', 'a store of value.', ['a medium of exchange.', 'a unit of account.', 'commodity money.', 'barter.'], 'A store of value keeps its worth when you hold it instead of spending it.'],
+  [5, 2, 'Which is an example of commodity money?', 'salt that people trade with and also use to preserve food', ['a $20 bill from the U.S. government', 'a paper note that can be traded in for silver', 'a debit card linked to a checking account', 'a personal check written to a landlord'], 'Commodity money is useful in itself and is also used as money.'],
+  [5, 2, 'A customer deposits $4,000. The bank keeps 15 percent of the deposit in reserve. How much of the deposit can the bank lend out?', '$3,400', ['$600', '$3,850', '$4,000', '$4,600'], '15 percent of $4,000 is $600. $4,000 - $600 = $3,400.'],
+  [5, 2, 'The Federal Reserve buys government bonds from banks. What is the most likely effect?', 'The money supply grows, and interest rates tend to fall.', ['The money supply grows, and interest rates tend to rise.', 'The money supply shrinks, and interest rates tend to fall.', 'The money supply shrinks, and interest rates tend to rise.', 'Nothing changes, because bonds are not money.'], 'Buying bonds puts money into banks. More money to lend pushes interest rates down.'],
+  [5, 1, 'The interest rate the Federal Reserve charges commercial banks for loans is called the', 'discount rate.', ['federal funds rate.', 'coupon rate.', 'savings rate.', 'reserve requirement.'], 'The discount rate is Fed to bank. The federal funds rate is bank to bank.'],
+  [5, 2, 'Omar owns 50 shares of a company. The company pays its stockholders $2 per share from its profits. What does Omar receive?', 'a dividend of $100', ['a capital gain of $100', 'a dividend of $52', 'interest of $50', 'a par value of $2'], 'A dividend is a share of profits: 50 x $2 = $100.'],
+  [5, 3, 'Nina has $8,000 that she must use for college tuition in nine months. Which choice fits her goal best?', 'an insured CD that matures before tuition is due', ['stock in one fast-growing company, because it could double', 'a 30-year bond, because it pays interest for decades', 'a stock mutual fund, because stocks have the highest return over time', 'cash at home, because banks cannot be trusted'], 'She needs the money soon, so safety matters more than a high return.'],
+
+  [6, 1, 'Which form does a new employee fill out so the employer knows how much federal income tax to withhold?', 'W-4', ['W-2', 'Form 1040', 'FAFSA', 'a lease'], 'You fill out a W-4 when you start a job. Your employer sends you a W-2 after the year ends.'],
+  [6, 2, 'Tyler\'s gross pay is $1,600. FICA is 7.65 percent of gross pay. How much is withheld for FICA?', '$122.40', ['$23.20', '$99.20', '$244.80', '$1,477.60'], '$1,600 x 0.0765 = $122.40. It pays for Social Security and Medicare.'],
+  [6, 2, 'The one-week rule says rent plus utilities should cost no more than one week of take-home pay. Grace takes home $3,380 a month. What is the most she should spend on rent plus utilities?', '$780', ['$676', '$845', '$1,014', '$1,690'], '$3,380 x 12 = $40,560 a year. $40,560 / 52 weeks = $780.'],
+  [6, 2, 'Jake stops making payments on his car loan, and the lender takes the car. Why can the lender do this?', 'The car is collateral for a secured loan.', ['The car is collateral for an unsecured loan.', 'A car loan is a type of revolving credit.', 'The car has depreciated since Jake bought it.', 'Jake\'s insurance deductible was too high.'], 'A secured loan is backed by something the lender can take if you do not repay.'],
+  [6, 2, 'Sofia earns $3,600 a month before taxes and pays $900 a month toward debt. What is her debt-to-income ratio?', '25 percent, which is below the 36 percent guideline', ['25 percent, which is above the 36 percent guideline', '4 percent, which is below the 36 percent guideline', '40 percent, which is above the 36 percent guideline', '75 percent, which is above the 36 percent guideline'], '$900 / $3,600 x 100 = 25 percent.'],
+  [6, 2, 'A jacket tag says "Was $200, now $90." Ben did not need a jacket, but he buys it because $90 seems cheap next to $200. This is an example of', 'anchoring.', ['present bias.', 'loss aversion.', 'mental accounting.', 'moral hazard.'], 'Ben relied on the first number he saw, $200, to judge the deal.'],
+  [6, 2, 'Carlos has car insurance with a $1,000 deductible. A parking lot crash causes $700 in damage to his car. How much will his insurance company pay?', '$0, because the damage is less than his deductible', ['$300, because that is $1,000 minus $700', '$700, because insurance covers all damage', '$1,000, because that is his deductible', '$1,700, because that is the damage plus the deductible'], 'You pay up to the deductible first. The damage never reaches $1,000.'],
+  [6, 4, 'Maria earns $3,600 a month before taxes and already pays $240 a month toward debt. She wants to borrow $15,000 for a car. Offer 1 is $350 a month for 48 months. Offer 2 is $285 a month for 72 months. Her budget has room for either payment. Which choice is best supported by the numbers?', 'Offer 1, because it costs $3,720 less in total and keeps her debt-to-income ratio under 36 percent.', ['Offer 2, because its lower payment means it costs less in total.', 'Offer 2, because Offer 1 pushes her debt-to-income ratio over 36 percent.', 'Offer 1, because a shorter loan always has a lower monthly payment.', 'Either one, because both loans are for $15,000 and cost the same in total.'], 'Offer 1: $350 x 48 = $16,800. Offer 2: $285 x 72 = $20,520. The difference is $3,720. With Offer 1, ($240 + $350) / $3,600 = about 16 percent.']
+  ] },
+
+{ id: 2, name: 'Practice Test 2',
+  figs: {
+    ppc: { type: 'ppc', x: 'Phones', y: 'Sweaters', xmax: 40, ymax: 90, pts: { A: [0, 80], B: [10, 75], C: [20, 60], D: [30, 35], E: [36, 0] }, F: [20, 30], G: [30, 65] },
+    sd: { type: 'sd', good: 'Tickets', pmax: 90, qmax: 200, pstep: 10, qstep: 20, d: [200, -2], s: [0, 2] }
+  },
+  q: [
+  [1, 1, 'Economics is best described as the study of', 'how people make choices when resources are limited.', ['how to get rich by buying stocks.', 'how governments print and spend money.', 'how businesses use ads to get people to buy things.', 'how to remove scarcity from the world.'], 'Because resources are limited, everyone must choose. Economics studies those choices.'],
+  [1, 2, 'A gym closes at 9 p.m. Staying open one more hour would bring in $80 and cost $95. What should the owner do?', 'Close at 9 p.m., because the marginal cost is greater than the marginal benefit.', ['Stay open, because the marginal benefit is greater than zero.', 'Stay open, because the marginal cost is greater than the marginal benefit.', 'Close at 9 p.m., because the marginal benefit is greater than the marginal cost.', 'Stay open, because more hours always mean more profit.'], 'The extra hour costs $95 but adds only $80, so it is not worth it.'],
+  [1, 2, 'A family buys groceries at a supermarket. In the circular flow model, this shows', 'a household buying goods in the product market.', ['a household selling goods in the product market.', 'a household buying resources in the factor market.', 'a business buying goods in the factor market.', 'a business selling labor in the product market.'], 'Households buy finished goods and services from businesses in the product market.'],
+  [1, 2, 'Use the Production Possibilities Curve. Point F most likely shows an economy that', 'has workers or factories that are not being used.', ['is using all of its resources efficiently.', 'cannot make this combination with its resources.', 'just gained a new technology.', 'makes only one of the two goods.'], 'A point inside the curve means resources are idle or used inefficiently.', 'ppc'],
+  [1, 2, 'Use the Production Possibilities Curve. If the economy moves from point B to point C, what is the opportunity cost?', '15 sweaters', ['10 phones', '20 phones', '60 sweaters', '75 sweaters'], 'Sweaters fall from 75 to 60, so 15 sweaters are given up to gain 10 phones.', 'ppc'],
+  [1, 2, 'A furniture company replaces hand carving with laser-cutting machines. It still makes the same chairs for the same customers. Which basic economic question did it answer in a new way?', 'how to produce', ['what to produce', 'for whom to produce', 'how much to charge', 'where to sell'], 'The product and the customers stayed the same. Only the method changed.'],
+
+  [2, 1, 'According to the law of supply, when the price of a good rises, producers', 'offer more of it for sale.', ['offer less of it for sale.', 'shift the supply curve to the left.', 'demand more of the good.', 'stop selling the good.'], 'Higher prices give producers a reason to sell more.'],
+  [2, 2, 'When the Rivera family\'s income fell, they rode the city bus more often and took fewer rideshare trips. For this family, bus rides are', 'an inferior good, because they buy more when income falls.', ['a normal good, because they buy more when income falls.', 'an inferior good, because bus rides are low quality.', 'a complement, because they use both services together.', 'a normal good, because everyone needs to travel.'], 'People buy more of an inferior good when their income falls. It is not about quality.'],
+  [2, 2, 'The price of beef doubles. What most likely happens in the market for chicken?', 'The demand curve for chicken shifts right.', ['The demand curve for chicken shifts left.', 'The supply curve for chicken shifts left.', 'Buyers move along the demand curve for chicken, but it does not shift.', 'Nothing, because beef and chicken are different goods.'], 'Beef and chicken are substitutes, so a higher beef price raises demand for chicken.'],
+  [2, 2, 'Which event would shift the supply curve for strawberries to the right?', 'New watering systems let farms grow more at a lower cost.', ['The price of strawberries rises.', 'A doctor says strawberries are good for your heart.', 'A late freeze kills many strawberry plants.', 'Farm workers win higher wages.'], 'Better technology increases supply. A higher price only moves sellers along the curve.'],
+  [2, 2, 'Use the supply and demand graph for tickets. The city sets a price ceiling of $30. What happens?', 'a shortage of 80 tickets', ['a surplus of 80 tickets', 'a shortage of 60 tickets', 'a shortage of 140 tickets', 'nothing, because the ceiling is below equilibrium'], 'At $30, quantity demanded is 140 and quantity supplied is 60. 140 - 60 = a shortage of 80.', 'sd'],
+  [2, 3, 'Use the supply and demand graph for tickets. Suppose the price ceiling were set at $70 instead of $30. What would happen?', 'It would have no effect, because the $50 market price is already allowed.', ['It would cause a surplus, because $70 is above equilibrium.', 'It would cause a shortage, because every price ceiling causes a shortage.', 'It would force every seller to charge $70.', 'It would shift the demand curve to the left.'], 'A price ceiling is a maximum. It only matters when it is below the equilibrium price.', 'sd'],
+  [2, 3, 'Smartwatches go out of style with teens. Nothing changes for the companies that make them. What happens to the equilibrium price and quantity?', 'Both price and quantity fall.', ['Both price and quantity rise.', 'Price rises, and quantity falls.', 'Price falls, and quantity rises.', 'Price falls, and quantity stays the same.'], 'Demand shifts left, which lowers both price and quantity.'],
+  [2, 2, 'Eli loves his first slice of pizza, likes his second, and can barely finish his fourth. This shows', 'diminishing marginal utility.', ['inelastic demand.', 'a change in supply.', 'the law of supply.', 'an inferior good.'], 'Each extra slice gives him less satisfaction than the one before.'],
+
+  [3, 2, 'Which list puts the market structures in order from the MOST competition to the LEAST?', 'pure competition, monopolistic competition, oligopoly, monopoly', ['monopoly, oligopoly, monopolistic competition, pure competition', 'pure competition, oligopoly, monopolistic competition, monopoly', 'monopolistic competition, pure competition, monopoly, oligopoly', 'oligopoly, pure competition, monopolistic competition, monopoly'], 'The number of sellers shrinks from many, to several, to a few, to one.'],
+  [3, 2, 'A burger restaurant adds free refills, a play area, and a new logo, but it does not change its prices. This is an example of', 'nonprice competition.', ['a price war.', 'collusion.', 'deregulation.', 'a natural monopoly.'], 'The restaurant is trying to win customers without lowering its price.'],
+  [3, 2, 'Why does the government often allow just one company to run the power lines in a city?', 'One large network can serve everyone at a lower cost than several networks.', ['One company will always charge the lowest price without any rules.', 'Electricity is a product with many close substitutes.', 'Power companies are too small to compete with each other.', 'Antitrust laws do not allow more than one seller in any market.'], 'This is a natural monopoly caused by economies of scale. The government usually regulates it.'],
+  [3, 3, 'A wheat farmer and a coffee shop owner each raise prices 10 percent. The farmer loses nearly every customer, but the coffee shop keeps most of its customers. What best explains the difference?', 'Buyers see the coffee shop\'s product as different from its rivals\' products.', ['The wheat farmer has more market power than the coffee shop.', 'The coffee shop is a monopoly with no competitors.', 'The wheat farmer faces higher barriers to entry.', 'Wheat is a differentiated product, and coffee is a commodity.'], 'Differentiation gives a firm a little control over price. Wheat is a commodity, so buyers just switch sellers.'],
+
+  [4, 1, 'Which measure is best for comparing the standard of living in two countries?', 'real GDP per capita', ['nominal GDP', 'total population', 'the price level', 'the inflation rate'], 'It adjusts for prices and shows output per person.'],
+  [4, 2, 'A frozen pizza company buys cheese to put on its pizzas. Why is that cheese not counted separately in GDP?', 'Its value is already part of the price of the pizza.', ['Cheese is a nondurable good.', 'Food is never counted in GDP.', 'The cheese was bought by a business, not the government.', 'GDP counts services but not goods.'], 'The cheese is an intermediate good. Counting it twice would make GDP too large.'],
+  [4, 2, 'A sudden war cuts off much of the world\'s oil. Fuel costs jump, and businesses produce less. This is best described as', 'a negative external shock that could cause a contraction.', ['a leading indicator that predicts an expansion.', 'capital deepening that raises productivity.', 'seasonal unemployment that will fix itself.', 'a positive external shock that could cause an expansion.'], 'An external shock is a surprise event from outside normal business. Losing oil raises costs and lowers output.'],
+  [4, 2, 'Dana left a nursing job in Ohio, moved to Indiana, and is interviewing at three hospitals. What type of unemployment is this?', 'frictional', ['seasonal', 'structural', 'cyclical', 'permanent'], 'She has skills that employers want and is simply between jobs.'],
+  [4, 3, 'A town\'s unemployment rate fell from 9 percent to 7 percent, but nobody found a job. What best explains the change?', 'Some people stopped looking for work and left the labor force.', ['Some people moved from part-time work to full-time work.', 'The town\'s population doubled in one month.', 'Inflation made the unemployment rate look smaller.', 'More people started looking for work.'], 'Discouraged workers are not counted as unemployed, so the rate can fall without new jobs.'],
+  [4, 2, 'A market basket cost $400 in the base period. The same basket costs $460 today. What is the CPI today?', '115', ['15', '60', '87', '460'], '$460 / $400 x 100 = 115. Prices are 15 percent higher than in the base period.'],
+  [4, 2, 'Reese\'s savings account pays 3 percent interest. Inflation this year is 5 percent. What happened to the purchasing power of the savings?', 'It fell about 2 percent.', ['It rose about 2 percent.', 'It rose about 8 percent.', 'It fell about 8 percent.', 'It did not change.'], 'Interest minus inflation is 3 - 5 = -2 percent.'],
+
+  [5, 2, 'A paper certificate has value only because its owner can trade it in for a set amount of gold. This is', 'representative money.', ['fiat money.', 'commodity money.', 'barter.', 'a demand deposit.'], 'The paper represents something else of value.'],
+  [5, 2, 'A rumor spreads, and hundreds of customers try to take all of their money out of a bank on the same day. Why can this hurt even a healthy bank?', 'The bank has lent out most of its deposits and keeps only part as cash.', ['The bank must pay each customer double what they deposited.', 'The bank is not allowed to open its vault during a panic.', 'The bank keeps all of its deposits in the stock market.', 'The Federal Reserve closes any bank that has a long line.'], 'With fractional reserve banking, no bank holds enough cash to pay everyone at once.'],
+  [5, 1, 'Which of these is the MOST liquid?', 'cash in a wallet', ['a house', 'a used car', 'a 10-year bond', 'a retirement account'], 'Liquidity means how easily something can be used as cash. Cash already is.'],
+  [5, 4, 'An economy reports this data for three quarters in a row. Real GDP growth: 3.2 percent, 3.8 percent, 4.1 percent. Unemployment: 4.1 percent, 3.7 percent, 3.5 percent. Inflation: 2.5 percent, 4.4 percent, 6.3 percent. Which action would the Federal Reserve most likely take, and why?', 'Sell bonds to raise interest rates, because inflation is speeding up.', ['Buy bonds to lower interest rates, because unemployment is rising.', 'Buy bonds to raise interest rates, because real GDP is falling.', 'Cut income taxes, because families need more money to spend.', 'Do nothing, because low unemployment means prices cannot rise.'], 'Growth is strong and unemployment is low, but inflation is climbing. Selling bonds shrinks the money supply. Taxes are set by Congress, not the Fed.'],
+  [5, 2, 'A bond has a par value of $1,000 and a coupon rate of 6 percent. How much interest does the bondholder earn each year?', '$60', ['$6', '$100', '$600', '$1,060'], '$1,000 x 0.06 = $60 a year.'],
+  [5, 2, 'Mei buys 20 shares of stock at $30 each and later sells all 20 shares at $42 each. What is her capital gain?', '$240', ['$12', '$600', '$840', '$1,440'], 'She earned $12 a share: 20 x $12 = $240.'],
+  [5, 3, 'Sam put his whole portfolio into airline stocks, and a fuel crisis hurt all of them. Which choice would have lowered his risk the most?', 'spreading his money across several industries and some bonds', ['buying even more airline stocks', 'owning one airline stock instead of five', 'moving all of his money into one oil company', 'checking his airline stocks daily and selling the worst one'], 'That is diversification. One crisis rarely hits every type of investment the same way.'],
+
+  [6, 2, 'Jordan earns $900 in gross pay. The employer withholds $68.85 for FICA, $71.15 for federal income tax, and $30.00 for state income tax. What is Jordan\'s net pay?', '$730.00', ['$170.00', '$760.00', '$831.15', '$1,070.00'], 'Withholding adds up to $170.00. $900.00 - $170.00 = $730.00.'],
+  [6, 1, 'A written rental contract between a tenant and a landlord is called', 'a lease.', ['a security deposit.', 'a premium.', 'a W-2.', 'a grant.'], 'The lease spells out the rent, the length of the rental, and each side\'s duties.'],
+  [6, 2, 'Priya takes home $2,400 a month. She plans to spend $900 on rent, $350 on food, $300 on a car payment, $140 on insurance, $60 on a phone, and $250 on fun, and to save $200. How much does she have left?', '$200', ['$0', '$400', '$450', '$2,200'], 'The plan adds up to $2,200. $2,400 - $2,200 = $200.'],
+  [6, 2, 'Andre has a credit card with a $2,000 limit and a $600 balance. What is his credit utilization?', '30 percent', ['3 percent', '14 percent', '60 percent', '70 percent'], '$600 / $2,000 x 100 = 30 percent. Lower is better for your credit score.'],
+  [6, 2, 'Why are payday loans risky?', 'Their fees equal a very high interest rate, and they are due quickly.', ['They require a house as collateral.', 'They take 30 years to pay off.', 'They can only be used for college, so few people qualify for one.', 'They are insured by the FDIC, so banks lose money.'], 'Many borrowers cannot repay on time, so they borrow again and pay more fees.'],
+  [6, 2, 'The stock market drops 10 percent. Tara will not need her retirement money for 30 years, but the loss feels so painful that she sells everything. This is an example of', 'loss aversion.', ['anchoring.', 'social comparison.', 'optimism bias.', 'mental accounting.'], 'Losses feel stronger than equal gains, which can lead investors to panic and sell.'],
+  [6, 3, 'Alex is single and earned $30,000 this year. The standard deduction is $16,100. Taxable income is taxed at 10 percent on the first $12,400 and 12 percent on the rest. Alex had $1,700 withheld. What happens when Alex files?', 'Alex gets a refund of $280.', ['Alex owes $280.', 'Alex gets a refund of $1,420.', 'Alex owes $1,420.', 'Alex gets a refund of $1,700.'], 'Taxable income: $30,000 - $16,100 = $13,900. Tax: $1,240 + 12 percent of $1,500 = $1,420. $1,700 - $1,420 = a $280 refund.'],
+  [6, 3, 'Jamal has a full emergency fund in a savings account that earns 4 percent. He also owes $1,500 on a credit card with a 24 percent APR. He has an extra $300 this month. Where should it go first, and why?', 'the credit card, because the debt costs more than savings would earn', ['the savings account, because 4 percent is guaranteed', 'the savings account, because debt goes away after seven years', 'the credit card, because credit cards earn compound interest for you', 'a new phone, because the minimum payment covers the interest'], 'Paying down a 24 percent debt saves far more than earning 4 percent.']
+  ] },
+
+{ id: 3, name: 'Practice Test 3',
+  figs: {
+    ppc: { type: 'ppc', x: 'Boats', y: 'Blankets', xmax: 40, ymax: 100, pts: { A: [0, 90], B: [10, 85], C: [20, 70], D: [30, 45], E: [38, 0] }, F: [10, 40], G: [30, 75] },
+    sd: { type: 'sd', good: 'Wool hats', pmax: 60, qmax: 240, pstep: 10, qstep: 40, d: [240, -4], s: [0, 4] }
+  },
+  q: [
+  [1, 2, 'A school board has $50,000. It can buy new laptops or repair the gym floor, but it cannot do both. It buys the laptops. This decision shows', 'a trade-off, because the board gave up the gym repair.', ['a surplus, because the board had money to spend.', 'a price floor, because the gym floor was not repaired.', 'a command economy, because a board made the choice.', 'a market failure, because the gym is still damaged.'], 'Choosing one option meant giving up another.'],
+  [1, 2, 'An electrician takes a night class to learn how to wire solar panels. The class adds to the electrician\'s', 'human capital.', ['physical capital.', 'land.', 'marginal cost.', 'scarcity.'], 'Human capital is the skill and knowledge a worker gains from education and training.'],
+  [1, 2, 'A baker opens her shop early because she wants to earn more money. As a result, her neighbors can buy fresh bread on the way to work. Adam Smith would say this shows', 'the invisible hand.', ['a price ceiling.', 'a traditional economy.', 'opportunity cost.', 'central planning.'], 'Acting in her own self-interest, the baker also helped others.'],
+  [1, 3, 'Use the Production Possibilities Curve. Which change would most likely let this economy produce at point G?', 'better technology for making both goods', ['moving workers from blankets to boats', 'using fewer of its factories', 'higher prices for blankets', 'a rise in unemployment'], 'Point G is outside the curve. Reaching it takes growth, such as new technology or more resources.', 'ppc'],
+  [1, 2, 'Use the Production Possibilities Curve. If the economy moves from point C to point D, what is the opportunity cost?', '25 blankets', ['10 boats', '30 boats', '45 blankets', '70 blankets'], 'Blankets fall from 70 to 45, so 25 blankets are given up to gain 10 boats.', 'ppc'],
+  [1, 1, 'Families in a village farm the same land the same way their grandparents did, and they trade based on custom. This is which type of economy?', 'traditional', ['command', 'market', 'mixed', 'capitalist'], 'Customs and traditions answer the economic questions.'],
+
+  [2, 2, 'Which change causes a movement along the demand curve for jeans instead of a shift?', 'a change in the price of jeans', ['a change in buyers\' incomes', 'a change in clothing trends', 'a change in the price of skirts', 'a change in the number of buyers'], 'Only the good\'s own price moves buyers along the curve.'],
+  [2, 2, 'Shoppers hear that TV prices will drop a lot next month. What happens to the demand for TVs this month?', 'It decreases, because many buyers wait.', ['It increases, because TVs become a normal good.', 'It decreases, because TV makers shut down.', 'It increases, because buyers rush to pay more.', 'It does not change, because the price today is the same.'], 'Buyer expectations can shift demand today.'],
+  [2, 2, 'The price of a life-saving allergy injector rises 30 percent, and sales barely change. Demand for the injector is', 'inelastic, because it is needed and has few substitutes.', ['elastic, because it is needed and has few substitutes.', 'inelastic, because the price went up.', 'elastic, because sales barely changed.', 'inelastic, because it is an inferior good.'], 'Quantity hardly responded to the price change.'],
+  [2, 2, 'The government pays a subsidy to companies that build electric buses. What happens in the market for electric buses?', 'The supply curve shifts right.', ['The supply curve shifts left.', 'The demand curve shifts left.', 'Sellers move down along the supply curve.', 'Neither curve changes.'], 'A subsidy lowers the cost of producing, so producers offer more at every price.'],
+  [2, 1, 'Use the supply and demand graph for wool hats. What are the equilibrium price and quantity?', '$30 and 120 hats', ['$20 and 80 hats', '$20 and 160 hats', '$40 and 80 hats', '$40 and 160 hats'], 'Equilibrium is where the curves cross: $30 and 120 hats.', 'sd'],
+  [2, 2, 'Use the supply and demand graph for wool hats. The government sets a price floor of $40. What happens?', 'a surplus of 80 hats', ['a shortage of 80 hats', 'a surplus of 120 hats', 'a surplus of 160 hats', 'nothing, because the floor is above equilibrium'], 'At $40, quantity supplied is 160 and quantity demanded is 80. 160 - 80 = a surplus of 80.', 'sd'],
+  [2, 3, 'A frost destroys half of the orange crop. What happens to the equilibrium price and quantity of orange juice?', 'Price rises, and quantity falls.', ['Price falls, and quantity rises.', 'Both price and quantity rise.', 'Both price and quantity fall.', 'Price rises, and quantity stays the same.'], 'Oranges cost more, so the supply of juice shifts left.'],
+  [2, 4, 'Read the report. "Hundreds of sawmills sell the same standard boards. This year, dozens of new sawmills opened. At the same time, builders started far fewer new homes." Which conclusion about the market for boards is best supported?', 'Price will fall, the change in quantity cannot be predicted, and the mills are close to pure competition.', ['Price will rise, the change in quantity cannot be predicted, and the mills are an oligopoly.', 'Quantity will fall, the change in price cannot be predicted, and the mills are close to pure competition.', 'Price and quantity will both rise, and the mills are in monopolistic competition.', 'Price will fall, quantity will rise for certain, and the mills are a natural monopoly.'], 'Supply shifts right and demand shifts left. Both push price down, but they push quantity in opposite directions. Many sellers of identical boards fit pure competition.'],
+
+  [3, 1, 'Which best describes a monopoly?', 'one seller of a product with no close substitutes', ['a few large sellers that dominate a market', 'many sellers of identical products', 'many sellers of slightly different products', 'a group of sellers that advertise together'], 'A monopoly has a single seller and high barriers to entry.'],
+  [3, 2, 'Dozens of shampoo brands sell similar products with different scents, bottles, and ads. Which market structure is this?', 'monopolistic competition', ['pure competition', 'oligopoly', 'natural monopoly', 'government monopoly'], 'There are many sellers, and their products are similar but not identical.'],
+  [3, 2, 'Why do so few companies build large passenger jets?', 'Very high start-up costs keep new firms out.', ['Passenger jets are a commodity.', 'There are no barriers to entry.', 'Airlines do not want new jets.', 'Antitrust laws limit the market to two firms.'], 'High start-up costs are a barrier to entry.'],
+  [3, 3, 'Congress ends rules that limited which airlines could fly certain routes. What is the most likely result?', 'More airlines enter those routes, and many fares fall.', ['Fewer airlines fly those routes, and many fares rise.', 'The government takes over the airlines.', 'One airline becomes a legal monopoly on every route.', 'Airlines are required to charge the same fare.'], 'This is deregulation. Removing barriers to entry usually increases competition.'],
+
+  [4, 2, 'A U.S.-owned restaurant chain sells meals at its location in France. Where does that output count?', 'in France\'s GDP and in U.S. GNP', ['in U.S. GDP and in France\'s GNP', 'in U.S. GDP only', 'in both countries\' GDP', 'in neither country\'s GDP'], 'GDP depends on where production happens. GNP depends on who owns it.'],
+  [4, 2, 'A country has a real GDP of $600 billion and a population of 20 million. What is its real GDP per capita?', '$30,000', ['$3,000', '$12,000', '$120,000', '$300,000'], '$600,000,000,000 / 20,000,000 = $30,000 per person.'],
+  [4, 2, 'A landscaping company replaces each worker\'s push mower with a riding mower. This is an example of', 'capital deepening, which raises productivity.', ['capital deepening, which lowers productivity.', 'depreciation, which raises productivity.', 'structural unemployment, which raises wages.', 'an external shock, which lowers output.'], 'Each worker has more and better capital, so each one can do more.'],
+  [4, 2, 'A warehouse switches to self-driving forklifts. Its old drivers are not trained for the repair jobs that are open. What type of unemployment is this?', 'structural', ['frictional', 'seasonal', 'cyclical', 'temporary'], 'Their skills no longer match the jobs that are available.'],
+  [4, 2, 'A city has 23,250 people with jobs and 1,750 people who are unemployed and looking for work. What is the unemployment rate?', '7 percent', ['1.75 percent', '7.5 percent', '14 percent', '93 percent'], 'Labor force = 23,250 + 1,750 = 25,000. Then 1,750 / 25,000 x 100 = 7 percent.'],
+  [4, 2, 'A government prints huge amounts of new money, but the country produces the same amount of goods. According to the quantity theory, what happens?', 'Prices rise, because there is more money for the same goods.', ['Prices fall, because there is more money to go around.', 'Prices stay the same, because output did not change.', 'Real GDP rises, because people have more cash.', 'Unemployment rises, because money replaces workers.'], 'The quantity theory says too much money in the economy causes inflation.'],
+  [4, 3, 'Over nine months, real GDP falls, unemployment rises from 5 percent to 8 percent, and inflation rises from 3 percent to 9 percent. This economy is experiencing', 'stagflation.', ['an expansion.', 'deflation.', 'full employment.', 'a peak.'], 'Stagflation is a shrinking economy with rising prices at the same time.'],
+
+  [5, 1, 'Eva hands a cashier a $10 bill to pay for tacos. The bill is working as', 'a medium of exchange.', ['a store of value.', 'a unit of account.', 'commodity money.', 'a demand deposit.'], 'She is using money to buy something.'],
+  [5, 2, 'A credit union uses the money in savers\' accounts to make car loans to other members. The credit union is acting as', 'a financial intermediary.', ['a stock exchange.', 'a central bank.', 'a bondholder.', 'a mutual fund.'], 'It channels money from savers to borrowers.'],
+  [5, 3, 'A customer deposits $10,000. The reserve requirement drops from 10 percent to 5 percent. How much more of this deposit can the bank now lend?', '$500', ['$50', '$1,000', '$5,000', '$9,500'], 'At 10 percent, it can lend $9,000. At 5 percent, it can lend $9,500. The difference is $500.'],
+  [5, 1, 'Which group votes on whether to raise or lower interest rates in order to guide the economy?', 'the Federal Open Market Committee', ['the Federal Deposit Insurance Corporation', 'the U.S. Congress', 'the Internal Revenue Service', 'the New York Stock Exchange'], 'The FOMC is the part of the Fed that makes these decisions.'],
+  [5, 2, 'What happens when a 5-year bond with a $1,000 par value reaches maturity?', 'The issuer pays the bondholder $1,000.', ['The bondholder pays the issuer $1,000.', 'The bondholder becomes an owner of the company.', 'The coupon rate doubles for five more years.', 'The bond turns into 1,000 shares of stock.'], 'Maturity is the date the par value must be paid back.'],
+  [5, 1, 'Stock prices slide steadily for months, and many investors expect them to keep falling. This is called', 'a bear market.', ['a bull market.', 'a capital gain.', 'a bank run.', 'a dividend.'], 'A bear market is a steady drop in stock prices. A bull market is a steady rise.'],
+  [5, 3, 'Which list ranks these investments from LOWEST risk to HIGHEST risk?', 'insured savings account, diversified stock fund, stock in one new company', ['diversified stock fund, insured savings account, stock in one new company', 'stock in one new company, diversified stock fund, insured savings account', 'insured savings account, stock in one new company, diversified stock fund', 'diversified stock fund, stock in one new company, insured savings account'], 'Insured savings are the safest. A fund spreads risk over many companies. One new company could fail.'],
+
+  [6, 1, 'Which type of money for college does NOT have to be repaid?', 'a grant', ['a federal student loan', 'a private student loan', 'a credit card cash advance', 'a payday loan'], 'Grants are usually based on financial need. Filling out the FAFSA is how you qualify for federal grants.'],
+  [6, 2, 'Why is the federal income tax called a progressive tax?', 'Higher incomes are taxed at higher rates.', ['Everyone pays the same dollar amount.', 'Everyone pays the same percentage.', 'Lower incomes are taxed at higher rates.', 'The tax goes up every year.'], 'As income rises, the tax rate on the added income rises too.'],
+  [6, 2, 'Jo budgets her paychecks carefully but spends her $400 tax refund right away because it feels like "free money." This is an example of', 'mental accounting.', ['loss aversion.', 'anchoring.', 'moral hazard.', 'optimism bias.'], 'Jo treats the refund differently, even though every dollar has the same value.'],
+  [6, 2, 'A lender checks whether your income is high enough for you to make the payments. Which of the three Cs of credit is the lender checking?', 'capacity', ['character', 'capital', 'compounding', 'copay'], 'Capacity is your ability to repay. Character is your payment history. Capital is what you own.'],
+  [6, 2, 'Experts recommend an emergency fund of three to six months of income. Ravi earns $2,500 a month. How much should he aim to save?', '$7,500 to $15,000', ['$2,500 to $5,000', '$3,000 to $6,000', '$5,000 to $10,000', '$15,000 to $30,000'], '3 x $2,500 = $7,500 and 6 x $2,500 = $15,000.'],
+  [6, 2, 'You put $1,000 in an account that pays 5 percent interest, compounded once a year. How much is in the account after two years?', '$1,102.50', ['$1,050.00', '$1,100.00', '$1,157.63', '$1,250.00'], 'Year 1: $1,000 x 1.05 = $1,050. Year 2: $1,050 x 1.05 = $1,102.50. You earned interest on interest.'],
+  [6, 2, 'A text that claims to be from your bank tells you to tap a link and enter your PIN. What should you do?', 'Do not tap the link, and call the bank using the number on your card.', ['Tap the link, but enter an old PIN first to test it.', 'Reply to the text and ask if it is really the bank.', 'Enter your PIN quickly before your account is closed.', 'Forward the link to a friend and ask them to open it on their phone first.'], 'This is phishing. Contact the bank yourself, using a number you trust.'],
+  [6, 4, 'Nico takes home $3,120 a month. The one-week rule says rent plus utilities should cost no more than one week of take-home pay. Apartment A is $690 with utilities included, and it is on the bus line to work. Apartment B is $640 plus $130 for utilities, and it is also on the bus line. Apartment C is $560 plus $110 for utilities, but Nico would need a car that costs $340 a month. Which choice is best supported by the numbers?', 'Apartment A, because it is under the $720 limit and needs no car payment.', ['Apartment B, because its $640 rent is under the $720 limit.', 'Apartment C, because it has the lowest rent, so it costs the least overall.', 'Apartment C, because the one-week rule includes a car payment.', 'None of them, because all three are over the $720 limit.'], '$3,120 x 12 / 52 = $720. A costs $690. B costs $770, which is over. C costs $670 for housing, but the car brings the total to $1,010.']
+  ] }
+];
+
+/* Fixed answer positions: eight of each letter per test. The same order is used in the game, the Word tests, and the keys. */
+(function () {
+  function rng(seed) { return function () { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }; }
+  PRACTICE.forEach(function (t) {
+    var r = rng(t.id * 7919 + 17), ok = false, pos, i, j, x;
+    while (!ok) {
+      pos = []; for (i = 0; i < 40; i++) pos.push(i % 5);
+      for (i = 39; i > 0; i--) { j = Math.floor(r() * (i + 1)); x = pos[i]; pos[i] = pos[j]; pos[j] = x; }
+      ok = true; for (i = 2; i < 40; i++) if (pos[i] === pos[i - 1] && pos[i] === pos[i - 2]) ok = false;
+    }
+    t.items = t.q.map(function (row, n) {
+      var opts = row[4].slice();
+      opts.splice(pos[n], 0, row[3]);
+      return { n: n + 1, u: row[0], dok: row[1], s: row[2], o: opts, a: pos[n], why: row[5], fig: row[6] || null };
+    });
+  });
+})();
+
+/* Floor content. Every multiple choice question has five choices (A-E). */
+var FLOORS = [
+/* ------------------------------------------------------------------ 1 */
+{ id: 1, dept: 'The Mailroom', unit: 'Units 1 and 2', title: 'Foundations', boss: 'Scarcity, choices, resources, and economic systems',
+  vocab: [
+    ['Scarcity', 'Limited resources but unlimited wants'],
+    ['Trade-off', 'Giving up one option in order to choose another'],
+    ['Opportunity cost', 'The next best option you give up when you make a choice'],
+    ['Marginal cost', 'The extra cost of one more unit'],
+    ['Marginal benefit', 'The extra benefit of one more unit'],
+    ['Land', 'Natural resources used to produce goods and services'],
+    ['Labor', 'The physical and mental work people do to produce things'],
+    ['Physical capital', 'Human-made tools, machines, and buildings used in production'],
+    ['Human capital', 'A worker\'s skills, knowledge, and experience'],
+    ['Entrepreneur', 'A person who takes a risk to start a business'],
+    ['Market economy', 'Private owners make most economic decisions'],
+    ['Command economy', 'The government makes the economic decisions'],
+    ['Traditional economy', 'Customs and habits guide economic decisions'],
+    ['Mixed economy', 'A blend of market decisions and government control'],
+    ['Factor market', 'Where households sell their resources to businesses'],
+    ['Product market', 'Where households buy goods and services'],
+    ['Incentive', 'A reward or penalty that influences a choice'],
+    ['Production Possibilities Curve', 'A graph of the most an economy can make of two goods']
+  ],
+  desk: [
+    { t: 'sort', title: 'Sort the Mail', ask: 'Which factor of production is it?', bins: ['Land', 'Labor', 'Capital', 'Entrepreneurship'],
+      items: [['Trees used for lumber', 0], ['Oil under the ground', 0], ['A lake used by a fish farm', 0], ['A nurse caring for patients', 1], ['A coder writing an app', 1], ['A truck driver making deliveries', 1], ['A bakery\'s mixer', 2], ['A company\'s warehouse', 2], ['A barber\'s clippers', 2], ['A person who opens a new gym', 3], ['A student who starts a tutoring company', 3]], pick: 8 },
+    { t: 'flow', title: 'Fix the Circular Flow Poster', ask: 'Someone knocked the labels off the poster. Put each one back.' },
+    { t: 'ppc', title: 'Move the Curve', pick: 3, ask: 'Drag the curve to show what happens. If it does not move, leave it alone and tap Check.',
+      items: [['New technology makes workers faster at making both goods.', 1, 'Better technology lets the economy make more of both goods, so the curve shifts outward.'], ['A hurricane destroys factories across the country.', -1, 'Fewer resources means the economy can make less, so the curve shifts inward.'], ['Thousands of skilled workers move into the country.', 1, 'More workers means more resources, so the curve shifts outward.'], ['Workers switch from making one good to making the other.', 0, 'Switching workers moves the economy along the same curve. The curve does not shift.'], ['Factories sit empty during a recession, but none are destroyed.', 0, 'The economy moves to a point inside the curve. The curve itself does not shift.'], ['A long war destroys roads, machines, and farmland.', -1, 'Lost resources shift the curve inward.']] },
+    { t: 'fix', title: 'Proofread the Memo', pick: 4, items: [
+      ['Opportunity cost is the value of {every option|the next best option|the cheapest option} you give up.', 1],
+      ['In a command economy, {consumers|the government|entrepreneurs} make most decisions.', 1],
+      ['Households {buy|sell|tax} labor in the factor market.', 1],
+      ['A point inside the curve means resources are used {efficiently|inefficiently|completely}.', 1],
+      ['Human capital is a worker\'s skill and knowledge.'], ['Most countries today have a mixed economy.'], ['Scarcity exists in every country, even rich ones.']] },
+    { t: 'calc', title: 'Run the Numbers', gens: ['oppcost', 'marginal'] }
+  ],
+  paper: { title: 'Draw It: The PPC', code: '215',
+    steps: ['Draw a Production Possibilities Curve. Put <b>guitars</b> on the side axis (0 to 60) and <b>drums</b> on the bottom axis (0 to 40).', 'Plot and connect these points. <b>A:</b> 0 drums, 50 guitars. <b>B:</b> 10 drums, 45 guitars. <b>C:</b> 20 drums, 35 guitars. <b>D:</b> 30 drums, 20 guitars. <b>E:</b> 35 drums, 0 guitars.', 'Plot <b>point X</b> at 20 drums, 20 guitars. <b>Digit 1:</b> write 1 if X is efficient, 2 if X is inefficient, or 3 if X cannot be reached.', '<b>Digits 2 and 3:</b> how many guitars are given up to move from C to D?'],
+    hint: 'Is X inside, on, or outside the curve? Then compare the guitars at C with the guitars at D.', explain: 'what it would take to reach a point outside your curve.' },
+  elev: [
+    ['A city can build a park or a parking garage on one piece of land, but not both. Why must it choose?', 'The land is scarce.', ['The land has no value.', 'The city has a surplus of land.', 'Parks and garages are complements.', 'The government does not face scarcity.'], 'Even governments have limited resources.'],
+    ['Which is an example of physical capital?', 'a dentist\'s chair', ['a dentist\'s training', 'a dentist\'s work on your teeth', 'the land under the office', 'the risk of opening the office'], 'Physical capital is human-made equipment used to provide a good or service.'],
+    ['Leo can study, nap, or play soccer after school. He ranks them soccer, study, nap. He plays soccer. What is his opportunity cost?', 'studying', ['napping', 'soccer', 'studying and napping', 'nothing'], 'Only the next best option counts.'],
+    ['A food truck makes $6 from selling one more taco plate. The plate costs $4 to make. Based on the margin, the owner should', 'sell it, because marginal benefit is greater than marginal cost.', ['sell it, because marginal cost is greater than marginal benefit.', 'not sell it, because it costs $4.', 'not sell it, because the profit is only $2.', 'close for the day, because total costs are high.'], '$6 is greater than $4, so one more plate adds to profit.'],
+    ['In a pure market economy, who decides what to produce?', 'private buyers and sellers', ['the national government', 'village elders', 'the military', 'the central bank'], 'Buyers and sellers decide through prices.'],
+    ['A government tells every farm how much corn to grow and sets the price. This is a feature of', 'a command economy.', ['a market economy.', 'a traditional economy.', 'the invisible hand.', 'the product market.'], 'In a command economy, the government decides.'],
+    ['A construction company pays its workers. In the circular flow model, this payment happens in the', 'factor market.', ['product market.', 'stock market.', 'bond market.', 'government sector.'], 'The company is buying labor, which is a resource.'],
+    ['A country\'s PPC shifts outward. Which event could cause this?', 'The country finds new oil fields that it can use.', ['Factories close because of a flood.', 'Workers switch from making cars to trucks.', 'Unemployment rises.', 'The price of cars rises.'], 'More usable resources let the economy produce more.'],
+    ['A store gives customers $5 off if they bring a reusable bag. The $5 is', 'an incentive.', ['a marginal cost.', 'a price floor.', 'human capital.', 'an opportunity cost.'], 'A reward that changes behavior is an incentive.'],
+    ['A bike company decides to sell only to people who live in large cities. Which question is it answering?', 'for whom to produce', ['what to produce', 'how to produce', 'why to produce', 'how much to save'], 'It chose who will get the product.']
+  ] },
+/* ------------------------------------------------------------------ 2 */
+{ id: 2, dept: 'The Trading Desk', unit: 'Unit 3', title: 'Supply and Demand', boss: 'Shifts, elasticity, equilibrium, and price controls',
+  vocab: [
+    ['Law of demand', 'When price falls, quantity demanded rises'],
+    ['Law of supply', 'When price rises, quantity supplied rises'],
+    ['Change in demand', 'The whole demand curve shifts'],
+    ['Change in quantity demanded', 'A move along the demand curve caused by price'],
+    ['Change in supply', 'The whole supply curve shifts'],
+    ['Substitutes', 'Goods that can replace each other'],
+    ['Complements', 'Goods that are used together'],
+    ['Normal good', 'People buy more of it when income rises'],
+    ['Inferior good', 'People buy less of it when income rises'],
+    ['Elastic demand', 'Buyers respond a lot to a price change'],
+    ['Inelastic demand', 'Buyers respond only a little to a price change'],
+    ['Equilibrium', 'Where quantity supplied equals quantity demanded'],
+    ['Surplus', 'Quantity supplied is greater than quantity demanded'],
+    ['Shortage', 'Quantity demanded is greater than quantity supplied'],
+    ['Price ceiling', 'A legal maximum price'],
+    ['Price floor', 'A legal minimum price'],
+    ['Diminishing marginal utility', 'Each extra unit gives less satisfaction']
+  ],
+  desk: [
+    { t: 'sd', title: 'Shift the Market', pick: 4, ask: 'Drag the curve that moves. Then tap the new equilibrium.',
+      items: [['Market for tennis shoes: a famous athlete makes tennis popular.', 'd', 1], ['Market for pizza: the price of cheese rises.', 's', -1], ['Market for peanut butter: the price of jelly rises.', 'd', -1], ['Market for drones: a new factory robot cuts production costs.', 's', 1], ['Market for hot chocolate: the winter is unusually warm.', 'd', -1], ['Market for lettuce: insects destroy part of the crop.', 's', -1], ['Market for butter: the price of margarine rises.', 'd', 1], ['Market for solar panels: the government pays producers a subsidy.', 's', 1]] },
+    { t: 'line', title: 'Set the Price Control', items: [['Set a <b>price ceiling</b> that causes a <b>shortage</b>.', 'below', 'A price ceiling only causes a shortage when it is below equilibrium.'], ['Set a <b>price floor</b> that causes a <b>surplus</b>.', 'above', 'A price floor only causes a surplus when it is above equilibrium.']] },
+    { t: 'sort', title: 'Shift or Slide?', ask: 'What happens in the market for coffee?', bins: ['Demand shifts', 'Supply shifts', 'Move along the demand curve'],
+      items: [['The price of coffee falls, so people buy more', 2], ['The price of coffee rises, so people buy less', 2], ['A coffee shop raises its coffee price, and sales drop', 2], ['Doctors say coffee is healthy', 0], ['The price of tea doubles', 0], ['Many coffee drinkers move to town', 0], ['Coffee farmers pay higher wages', 1], ['A disease kills coffee plants', 1], ['A new machine roasts beans at a lower cost', 1]], pick: 8 },
+    { t: 'fix', title: 'Proofread the Market Report', pick: 4, items: [
+      ['If the price is above equilibrium, there is a {shortage|surplus|price ceiling}.', 1],
+      ['When the price of a good rises, quantity demanded {rises|falls|doubles}.', 1],
+      ['Hot dogs and hot dog buns are {substitutes|complements|inferior goods}.', 1],
+      ['Demand for a needed medicine is usually {elastic|inelastic|a surplus}.', 1],
+      ['When supply decreases, the equilibrium price {falls|rises|disappears}.', 1],
+      ['A price floor is a legal minimum price.'], ['A rise in demand raises both price and quantity.']] },
+    { t: 'calc', title: 'Count the Gap', gens: ['gap', 'gap'] }
+  ],
+  paper: { title: 'Draw It: Supply and Demand', code: '620',
+    steps: ['Draw a supply and demand graph for <b>smoothies</b>. Put price on the side axis ($0 to $10) and quantity on the bottom axis (0 to 60).', 'Plot <b>demand:</b> $2 and 50, $4 and 40, $6 and 30, $8 and 20. Plot <b>supply:</b> $2 and 10, $4 and 20, $6 and 30, $8 and 40. Label both curves.', '<b>Digit 1:</b> the equilibrium price.', '<b>Digits 2 and 3:</b> the size of the shortage at a price of $4. Shade it on your graph.', 'Add a new demand curve that shows smoothies becoming trendy. Use arrows to show what happens to price and quantity.'],
+    hint: 'Equilibrium is where the curves cross. A shortage is quantity demanded minus quantity supplied at that price.', explain: 'why your new equilibrium price moved the way it did.' },
+  elev: [
+    ['The price of movie streaming rises, and more people buy DVDs. Streaming and DVDs are', 'substitutes.', ['complements.', 'inferior goods.', 'price floors.', 'factors of production.'], 'People replaced one with the other.'],
+    ['Pat got a raise and now buys more fresh seafood. For Pat, fresh seafood is', 'a normal good.', ['an inferior good.', 'a complement.', 'a substitute.', 'a commodity.'], 'People buy more of a normal good when income rises.'],
+    ['Which good most likely has elastic demand?', 'one brand of chips among many', ['tap water', 'heart medicine', 'a spare key for your only car', 'gas for a commuter with no bus'], 'Many close substitutes make demand elastic.'],
+    ['Quantity demanded is 300 and quantity supplied is 180. The market has', 'a shortage of 120.', ['a surplus of 120.', 'a shortage of 480.', 'a surplus of 480.', 'equilibrium at 240.'], '300 - 180 = 120, and buyers want more than sellers offer.'],
+    ['When there is a surplus, sellers usually', 'lower the price.', ['raise the price.', 'raise production.', 'set a price floor.', 'ask buyers to wait in line.'], 'Lower prices clear out the extra goods.'],
+    ['A tax is placed on companies that make soda. What happens to the supply of soda?', 'It decreases.', ['It increases.', 'It does not change.', 'It becomes demand.', 'It becomes perfectly elastic.'], 'A tax on producers raises their costs, so supply shifts left.'],
+    ['Demand for ice skates increases, and supply stays the same. What happens?', 'Price and quantity both rise.', ['Price and quantity both fall.', 'Price rises, and quantity falls.', 'Price falls, and quantity rises.', 'Price rises, and quantity does not change.'], 'A rightward demand shift raises both.'],
+    ['A law says bread cannot sell for more than $1, but the equilibrium price is $3. What is most likely?', 'Stores run out of bread.', ['Stores have too much bread.', 'Bread sells for $3.', 'Bakers make more bread.', 'Nothing changes.'], 'A ceiling below equilibrium causes a shortage.'],
+    ['Supply decreases and demand decreases at the same time. What can you predict for certain?', 'Quantity will fall.', ['Quantity will rise.', 'Price will rise.', 'Price will fall.', 'Price and quantity will not change.'], 'Both shifts lower quantity, but they push price in opposite directions.'],
+    ['Which of these would NOT shift the demand curve for bicycles?', 'a change in the price of bicycles', ['a change in income', 'a new bike trail in town', 'a change in the price of scooters', 'a rise in the number of buyers'], 'A good\'s own price causes a movement along the curve.']
+  ] },
+/* ------------------------------------------------------------------ 3 */
+{ id: 3, dept: 'The Legal Department', unit: 'Unit 4', title: 'Market Structures', boss: 'Competition, monopoly, oligopoly, and antitrust',
+  vocab: [
+    ['Pure competition', 'Many sellers offer identical products'],
+    ['Monopolistic competition', 'Many sellers offer similar but different products'],
+    ['Oligopoly', 'A few large firms dominate the market'],
+    ['Monopoly', 'One seller with no close substitutes'],
+    ['Natural monopoly', 'One large firm can serve the market at the lowest cost'],
+    ['Commodity', 'A product that is the same no matter who makes it'],
+    ['Barrier to entry', 'Anything that keeps new firms out of a market'],
+    ['Patent', 'The only right to make an invention for a set time'],
+    ['Nonprice competition', 'Winning customers without lowering the price'],
+    ['Collusion', 'A secret agreement between firms about prices or output'],
+    ['Price war', 'Rivals keep cutting prices to win customers'],
+    ['Merger', 'Two companies combine into one'],
+    ['Antitrust laws', 'Laws that protect competition'],
+    ['Deregulation', 'Removing government rules on an industry'],
+    ['Market power', 'The ability of a firm to control its price']
+  ],
+  desk: [
+    { t: 'sort', title: 'File the Cases', ask: 'Which market structure is it?', bins: ['Pure competition', 'Monopolistic competition', 'Oligopoly', 'Monopoly'],
+      items: [['Thousands of farms selling identical soybeans', 0], ['Hundreds of farms selling the same grade of raw milk', 0], ['Many fishing boats selling the same kind of fish at a dock', 0], ['Hair salons in a large city', 1], ['Clothing stores at a mall', 1], ['Pizza shops near a college', 1], ['The few companies that build large passenger jets', 2], ['The few companies that sell most U.S. soft drinks', 2], ['The only electric company in a city', 3], ['The only maker of a newly patented drug', 3]], pick: 8 },
+    { t: 'order', title: 'Line Them Up', ask: 'Tap in order from MOST competition to LEAST competition.', items: ['Pure competition', 'Monopolistic competition', 'Oligopoly', 'Monopoly'], why: 'The number of sellers goes from many to one, and control over price grows.' },
+    { t: 'match', title: 'Match the Evidence', ask: 'Match each event to the right legal term.', pairs: [['Two rivals secretly agree to charge $50', 'Collusion'], ['Two banks combine into one bank', 'Merger'], ['A store adds free delivery but keeps its prices', 'Nonprice competition'], ['Two airlines keep undercutting each other\'s fares', 'Price war'], ['Congress ends price rules for trucking', 'Deregulation'], ['A factory costs $5 billion to build', 'Barrier to entry']] },
+    { t: 'fix', title: 'Proofread the Contract', pick: 4, items: [
+      ['An oligopoly has {one|a few|thousands of} large sellers.', 1],
+      ['Firms in pure competition sell {unique|identical|patented} products.', 1],
+      ['Collusion is {legal|illegal|required} in the United States.', 1],
+      ['High start-up costs make it {easier|harder|free} for new firms to enter a market.', 1],
+      ['A patent creates a monopoly that lasts {forever|for a limited time|for one day}.', 1],
+      ['Monopolistic competition has many sellers.'], ['Antitrust laws are meant to protect competition.']] },
+    { t: 'place', title: 'Complete the Case File', ask: 'Tap a fact, then tap the structure it belongs to.', slots: ['Pure competition', 'Monopolistic competition', 'Oligopoly', 'Monopoly'], chips: ['No control over price', 'A little control over price through branding', 'Rivals watch each other\'s prices closely', 'The most control over price'], ans: [0, 1, 2, 3] }
+  ],
+  paper: { title: 'Draw It: The Competition Line', code: '2341',
+    steps: ['Draw a long line across your paper. Label the left end <b>MOST competition</b> and the right end <b>LEAST competition</b>.', 'Place these four businesses on the line. <b>1:</b> the only natural gas company in town. <b>2:</b> a corn farm. <b>3:</b> a clothing store at the mall. <b>4:</b> a major airline.', 'Under each one, write its market structure and one reason it belongs there.', '<b>The code</b> is the four business numbers, read from left to right.'],
+    hint: 'Start with the business that sells the same product as thousands of other sellers. End with the only seller.', explain: 'which of the four businesses has the most control over its price, and why.' },
+  elev: [
+    ['Which is a commodity?', 'raw sugar', ['designer jeans', 'a smartphone', 'a haircut', 'a movie ticket'], 'Raw sugar is the same no matter who sells it.'],
+    ['Two coffee shops compete by offering better music and faster service. This is', 'nonprice competition.', ['a price war.', 'collusion.', 'a merger.', 'a natural monopoly.'], 'They are not changing their prices.'],
+    ['Which market has the highest barriers to entry?', 'building large passenger jets', ['selling lemonade', 'mowing lawns', 'opening a food cart', 'tutoring math'], 'It takes billions of dollars to start.'],
+    ['Three companies sell almost all of a product and watch each other\'s prices. This is', 'an oligopoly.', ['a monopoly.', 'pure competition.', 'monopolistic competition.', 'a commodity.'], 'A few firms dominate.'],
+    ['Why might a natural monopoly be better than several competing firms?', 'One network can serve everyone at a lower cost.', ['A monopoly always charges less without any rules.', 'A monopoly has no costs.', 'Several firms would be an illegal trust.', 'Customers do not care about price.'], 'Building extra networks would be wasteful.'],
+    ['Rival paint companies meet in secret and agree to raise prices. This is', 'collusion, which is illegal.', ['collusion, which is legal.', 'a price war, which is illegal.', 'a patent, which is legal.', 'deregulation, which is legal.'], 'The firms are acting together like a monopoly.'],
+    ['Compared with a firm in pure competition, a monopoly usually', 'charges a higher price.', ['charges a lower price.', 'has more rivals.', 'sells identical products.', 'has no barriers to entry.'], 'Without rivals, a monopoly has more control over price.'],
+    ['Why do firms in monopolistic competition spend money on ads?', 'to make their product seem different from others', ['to prove their product is identical to others', 'because the law requires it', 'to become a natural monopoly', 'to lower their start-up costs'], 'Differentiation gives them a little control over price.'],
+    ['The government allows a merger between two small firms. Which reason best supports this?', 'The merger lowers costs, and many rivals remain.', ['The merger leaves only one seller.', 'The merger lets the firms raise prices.', 'The government approves every merger.', 'The merger removes all competition.'], 'If competition stays strong, a merger can help consumers.'],
+    ['A new app lets anyone rent out a parking space. What happens in the market for parking?', 'Barriers to entry fall, and competition grows.', ['Barriers to entry rise, and competition grows.', 'Barriers to entry fall, and competition shrinks.', 'One seller gains a patent on parking.', 'The market becomes a natural monopoly.'], 'It is now easier to become a seller.']
+  ] },
+/* ------------------------------------------------------------------ 4 */
+{ id: 4, dept: 'The Data Center', unit: 'Unit 5', title: 'Measuring the Economy', boss: 'GDP, the business cycle, unemployment, and inflation',
+  vocab: [
+    ['Gross Domestic Product (GDP)', 'The value of all final goods and services made in a country in a year'],
+    ['Intermediate good', 'A product used to make a final good'],
+    ['Nominal GDP', 'GDP measured in current prices'],
+    ['Real GDP', 'GDP adjusted for price changes'],
+    ['Real GDP per capita', 'Real GDP divided by the population'],
+    ['Expansion', 'Real GDP is rising'],
+    ['Peak', 'The highest point of an expansion'],
+    ['Contraction', 'Real GDP is falling'],
+    ['Trough', 'The lowest point of a contraction'],
+    ['Recession', 'Real GDP falls for at least two quarters in a row'],
+    ['Stagflation', 'A shrinking economy with rising prices'],
+    ['Capital deepening', 'More capital for each worker'],
+    ['Frictional unemployment', 'Being between jobs or looking for a first job'],
+    ['Structural unemployment', 'Skills no longer match the jobs available'],
+    ['Seasonal unemployment', 'The work exists only part of the year'],
+    ['Cyclical unemployment', 'Jobs lost because the economy slows down'],
+    ['Discouraged worker', 'Someone who wants a job but stopped looking'],
+    ['Inflation', 'A general rise in prices'],
+    ['Deflation', 'A sustained drop in the price level'],
+    ['Purchasing power', 'How much your money can buy'],
+    ['Consumer Price Index (CPI)', 'Tracks the cost of a typical market basket']
+  ],
+  desk: [
+    { t: 'tap', title: 'Read the Monitor', ask: 'Tap the part of the business cycle that fits.' },
+    { t: 'sort', title: 'Count It or Cut It?', ask: 'Does it count in this year\'s U.S. GDP?', bins: ['Counts', 'Does not count'],
+      items: [['A new truck built this year in Indiana', 0], ['A haircut at a barbershop', 0], ['A new house finished this year', 0], ['A ticket to an Indianapolis concert', 0], ['A used phone bought from a friend', 1], ['Tires a carmaker buys for new cars', 1], ['Shoes made in Vietnam by a U.S. company', 1], ['Cooking dinner for your own family', 1], ['Unreported cash paid for babysitting', 1]], pick: 8 },
+    { t: 'sort', title: 'Sort the Job Reports', ask: 'What type of unemployment is it?', bins: ['Frictional', 'Structural', 'Seasonal', 'Cyclical'],
+      items: [['A new college graduate is looking for her first job', 0], ['A chef quit and is looking for a better restaurant', 0], ['A kiosk replaces a ticket clerk who lacks computer skills', 1], ['A typewriter repairer cannot find a job that uses his skills', 1], ['A lifeguard is out of work in January', 2], ['A holiday gift wrapper is out of work in February', 2], ['Home sales crash in a recession, and a builder is laid off', 3], ['Families cut back in a downturn, and a hotel lets workers go', 3]], pick: 8 },
+    { t: 'fix', title: 'Debug the Report', pick: 4, items: [
+      ['Real GDP is adjusted for {population|price changes|unemployment}.', 1],
+      ['When prices rise, the purchasing power of a dollar {rises|falls|doubles}.', 1],
+      ['The lowest point of the business cycle is the {peak|trough|expansion}.', 1],
+      ['A used car sold this year {is|is not|is twice} counted in GDP as a new product.', 1],
+      ['Discouraged workers {are|are not|are always} counted as unemployed.', 1],
+      ['Cyclical unemployment rises during a recession.'], ['People on a fixed income are hurt by inflation.']] },
+    { t: 'calc', title: 'Crunch the Data', gens: ['urate', 'infl', 'percap'] }
+  ],
+  paper: { title: 'Draw It: The Business Cycle', code: '310',
+    steps: ['Draw a business cycle graph. Put real GDP on the side axis and time on the bottom axis.', 'Label one <b>expansion</b>, <b>peak</b>, <b>contraction</b>, and <b>trough</b>. Add a dashed line for long-term growth.', 'A country\'s real GDP has fallen for six months. <b>Digit 1:</b> write 1 for expansion, 2 for peak, 3 for contraction, or 4 for trough. Put a star there on your graph.', 'A town has 90 people with jobs, 10 people who are looking for jobs, and 40 retired people. <b>Digits 2 and 3:</b> the unemployment rate.'],
+    hint: 'Falling real GDP is the downhill part. For the rate, leave out the retired people, because they are not in the labor force.', explain: 'why unemployment usually rises during the part of the cycle you starred.' },
+  elev: [
+    ['A carmaker buys headlights to put in new cars. The headlights are', 'intermediate goods.', ['final goods.', 'nonmarket activities.', 'durable services.', 'used goods.'], 'They are parts of a final good, so they are not counted separately.'],
+    ['Nominal GDP rose 5 percent, and prices rose 5 percent. Real GDP', 'stayed about the same.', ['rose 10 percent.', 'rose 5 percent.', 'fell 5 percent.', 'fell 10 percent.'], 'All of the increase came from higher prices.'],
+    ['Real GDP has been rising, and jobs are easier to find. The economy is in', 'an expansion.', ['a contraction.', 'a trough.', 'a depression.', 'stagflation.'], 'Rising real GDP is an expansion.'],
+    ['A machinist loses her job because robots now do the work, and she has no robot training. This is', 'structural unemployment.', ['seasonal unemployment.', 'frictional unemployment.', 'cyclical unemployment.', 'full employment.'], 'Her skills no longer match the jobs available.'],
+    ['Who is counted in the labor force?', 'a person without a job who is applying for work', ['a retired teacher', 'a 12-year-old student', 'an adult who stopped looking for work', 'a parent at home who does not want a job'], 'The labor force is people who are working or actively looking.'],
+    ['The CPI goes from 200 to 206. The inflation rate is', '3 percent.', ['6 percent.', '2.9 percent.', '103 percent.', '206 percent.'], '(206 - 200) / 200 x 100 = 3 percent.'],
+    ['Who is helped by unexpected inflation?', 'a person repaying a fixed-rate loan', ['a retiree on a fixed pension', 'a saver earning 1 percent interest', 'a worker whose pay never changes', 'a person holding cash'], 'The dollars used to repay the loan are worth less.'],
+    ['Real GDP grew 4 percent, and population grew 1 percent. Real GDP per capita', 'rose about 3 percent.', ['rose about 5 percent.', 'fell about 3 percent.', 'fell about 5 percent.', 'did not change.'], 'Output grew faster than the population: 4 - 1 = 3.'],
+    ['Which is a leading indicator that a contraction may be coming?', 'Stock prices fall for months.', ['Real GDP fell last year.', 'A recession just ended.', 'A holiday sale begins.', 'The population grew.'], 'Leading indicators usually change before real GDP does.'],
+    ['Why is full employment not zero percent unemployment?', 'Some people are always between jobs.', ['The government requires some unemployment.', 'Retired people are counted as unemployed.', 'Recessions never end.', 'Prices are always rising.'], 'Frictional, seasonal, and structural unemployment exist even in good times.']
+  ] },
+/* ------------------------------------------------------------------ 5 */
+{ id: 5, dept: 'The Finance Office', unit: 'Unit 6', title: 'Money, Banking, and Investing', boss: 'Money, the Federal Reserve, stocks, and bonds',
+  vocab: [
+    ['Medium of exchange', 'Money used to buy things'],
+    ['Unit of account', 'Money used to compare values'],
+    ['Store of value', 'Money that keeps its worth when you save it'],
+    ['Barter', 'Trading goods directly, without money'],
+    ['Commodity money', 'Money that is also useful in itself'],
+    ['Representative money', 'Money that can be traded in for something of value'],
+    ['Fiat money', 'Money that has value because the government says so'],
+    ['Liquidity', 'How easily something can be turned into cash'],
+    ['Fractional reserve banking', 'Banks keep part of each deposit and lend the rest'],
+    ['Bank run', 'Many people rush to take out their money at once'],
+    ['Monetary policy', 'Fed actions that influence the economy'],
+    ['Open market operations', 'The Fed buys or sells government bonds'],
+    ['Discount rate', 'The rate the Fed charges banks for loans'],
+    ['Federal funds rate', 'The rate banks charge each other for loans'],
+    ['Diversification', 'Spreading out investments to lower risk'],
+    ['Dividend', 'A share of profits paid to stockholders'],
+    ['Capital gain', 'Profit from selling something for more than you paid'],
+    ['Coupon rate', 'The interest rate a bond pays'],
+    ['Par value', 'The amount a bond pays back at maturity'],
+    ['Maturity', 'The date a bond must be paid back'],
+    ['Bull market', 'A steady rise in stock prices'],
+    ['Bear market', 'A steady drop in stock prices'],
+    ['Mutual fund', 'Many investors pool money to buy a mix of investments']
+  ],
+  desk: [
+    { t: 'sort', title: 'Run the Fed', ask: 'What does this action do to the money supply?', bins: ['Grows it', 'Shrinks it'],
+      items: [['The Fed buys government bonds', 0], ['The Fed lowers the discount rate', 0], ['The Fed lowers reserve requirements', 0], ['The Fed sells government bonds', 1], ['The Fed raises the discount rate', 1], ['The Fed raises reserve requirements', 1]], pick: 6 },
+    { t: 'match', title: 'Match the Money Jobs', ask: 'Match each example to the right term.', pairs: [['You pay $4 for a sandwich', 'Medium of exchange'], ['You compare a $60 game with a $20 game', 'Unit of account'], ['You save $100 for next year', 'Store of value'], ['You trade a hat for a book', 'Barter'], ['A silver coin worth its weight in silver', 'Commodity money'], ['A dollar bill not backed by gold', 'Fiat money']] },
+    { t: 'sort', title: 'Stock or Bond?', ask: 'Does it describe a stock or a bond?', bins: ['Stock', 'Bond'],
+      items: [['You own part of a company', 0], ['It may pay a dividend', 0], ['Its price can rise a lot if the company grows', 0], ['You are lending money', 1], ['It pays a set coupon rate', 1], ['It has a maturity date', 1], ['It pays back its par value', 1], ['It is sold in shares', 0]], pick: 8 },
+    { t: 'order', title: 'Rank the Risk', ask: 'Tap in order from LOWEST risk to HIGHEST risk.', items: ['Insured savings account', 'Bond from a large, stable company', 'Diversified stock mutual fund', 'Stock in one brand-new company'], why: 'Insured savings are safest. Spreading out stocks lowers risk compared with betting on one new company.' },
+    { t: 'calc', title: 'Balance the Books', gens: ['reserve', 'invest'] }
+  ],
+  paper: { title: 'Draw It: Follow the Money', code: '2450',
+    steps: ['Draw three boxes labeled <b>Saver</b>, <b>Bank</b>, and <b>Borrower</b>. Connect them with arrows that show how money moves.', 'Add a <b>Federal Reserve</b> box above the bank. The economy is in a recession. <b>Digit 1:</b> write 1 if the Fed should raise interest rates or 2 if it should lower them. Write that choice next to the Fed box.', 'The saver deposits <b>$500</b>, and the bank must keep <b>10 percent</b> in reserve. <b>Digits 2, 3, and 4:</b> how much the bank can lend. Write it on the arrow to the borrower.'],
+    hint: 'In a recession, the Fed wants people to borrow and spend more. For the loan, find 10 percent of $500 and subtract it.', explain: 'how a lower interest rate can help create jobs.' },
+  elev: [
+    ['A price tag lets you compare two backpacks. Money is acting as', 'a unit of account.', ['a store of value.', 'a medium of exchange.', 'barter.', 'a dividend.'], 'It measures and compares value.'],
+    ['Why does fractional reserve banking help the economy?', 'Banks can lend deposits to people and businesses.', ['Banks can keep every deposit in the vault.', 'Banks never need any cash.', 'It makes inflation impossible.', 'It removes all risk from loans.'], 'Loans pay for homes, cars, and new businesses.'],
+    ['The economy is overheating, and prices are climbing fast. The Fed would most likely', 'sell government bonds.', ['buy government bonds.', 'lower the discount rate.', 'lower reserve requirements.', 'cut income taxes.'], 'Selling bonds shrinks the money supply and slows spending.'],
+    ['A bank must keep 20 percent in reserve. How much of a $1,000 deposit can it lend?', '$800', ['$20', '$200', '$980', '$1,200'], '$1,000 - $200 = $800.'],
+    ['What does the FDIC do?', 'insures bank deposits up to $250,000', ['insures stocks against losses', 'sets interest rates', 'prints paper money', 'collects income taxes'], 'It protects deposits if a bank fails.'],
+    ['You buy a share for $50 and sell it for $65. The $15 is', 'a capital gain.', ['a dividend.', 'a coupon rate.', 'a par value.', 'a reserve.'], 'You sold it for more than you paid.'],
+    ['Interest rates on new bonds rise. What happens to the price of older bonds that pay less?', 'It falls.', ['It rises.', 'It doubles.', 'It does not change.', 'It becomes a dividend.'], 'Buyers prefer new bonds that pay more, so older bonds must sell for less.'],
+    ['Which choice is the best example of diversification?', 'owning a mix of stocks, bonds, and savings', ['owning 500 shares of one company', 'keeping all of your money in cash', 'buying three airline stocks', 'selling whenever prices drop'], 'A mix spreads out the risk.'],
+    ['Which asset is the LEAST liquid?', 'a house', ['cash', 'a checking account', 'a savings account', 'a $20 bill'], 'A house can take months to sell.'],
+    ['An 18-year-old is saving for retirement. Why can she usually take more risk than a retiree?', 'She has decades to recover from losses.', ['She will never lose money.', 'Stocks are insured for young people.', 'Retirees cannot buy bonds.', 'Risk goes away after one year.'], 'More time means more chances to recover.']
+  ] },
+/* ------------------------------------------------------------------ 6 */
+{ id: 6, dept: 'Human Resources', unit: 'Unit 7', title: 'Personal Finance', boss: 'Paychecks, budgets, credit, insurance, and money psychology',
+  vocab: [
+    ['Gross pay', 'What you earn before anything is taken out'],
+    ['Net pay', 'Your take-home pay'],
+    ['FICA', 'The tax that pays for Social Security and Medicare'],
+    ['W-4', 'The form that tells an employer how much tax to withhold'],
+    ['W-2', 'The form that shows a year of wages and taxes withheld'],
+    ['Form 1040', 'The federal income tax return'],
+    ['Lease', 'A written rental contract'],
+    ['Security deposit', 'Money a landlord holds to cover damage'],
+    ['APR', 'The yearly interest rate charged to borrow money'],
+    ['Secured loan', 'A loan backed by collateral'],
+    ['Debt-to-income ratio', 'Monthly debt payments divided by gross monthly income'],
+    ['Premium', 'What you pay for an insurance policy'],
+    ['Deductible', 'What you pay before insurance starts to pay'],
+    ['Emergency fund', 'Savings for unexpected expenses'],
+    ['Compound interest', 'Interest earned on interest'],
+    ['401(k)', 'A retirement plan through your employer'],
+    ['Present bias', 'Overvaluing rewards right now'],
+    ['Anchoring', 'Relying too much on the first number you hear'],
+    ['Loss aversion', 'Feeling losses more than equal gains'],
+    ['Mental accounting', 'Treating money differently based on where it came from'],
+    ['Social comparison', 'Judging your spending by looking at other people'],
+    ['Moral hazard', 'Taking bigger risks because you are protected'],
+    ['Optimism bias', 'Believing bad things will not happen to you']
+  ],
+  desk: [
+    { t: 'budget', title: 'Rescue the Budget', ask: 'This new hire spends more than she takes home. Cut wants, not needs, until the budget balances.', income: 2600,
+      items: [['Rent and utilities', 600, 1], ['Groceries', 380, 1], ['Car payment', 320, 1], ['Car insurance', 140, 1], ['Gas to get to work', 160, 1], ['Emergency fund', 200, 1], ['Phone plan', 60, 1], ['Eating out', 340, 0], ['Concert tickets', 220, 0], ['New sneakers', 180, 0], ['Four streaming services', 75, 0], ['Gaming purchases', 120, 0]] },
+    { t: 'match', title: 'Name That Money Mistake', ask: 'Match each story to the psychology behind it.', pairs: [['"It was $300, so $150 is a steal!"', 'Anchoring'], ['Spending today instead of saving for a car', 'Present bias'], ['Buying shoes because all your friends did', 'Social comparison'], ['Driving carelessly because you have insurance', 'Moral hazard'], ['Skipping insurance because "I never get sick"', 'Optimism bias'], ['Blowing birthday money but guarding a paycheck', 'Mental accounting']] },
+    { t: 'sort', title: 'Credit Score Check', ask: 'What does it usually do to a credit score?', bins: ['Helps', 'Hurts'],
+      items: [['Paying every bill on time', 0], ['Keeping card balances low', 0], ['Keeping an old account open', 0], ['Fixing an error on your credit report', 0], ['Missing a payment', 1], ['Maxing out a credit card', 1], ['Applying for five cards in one month', 1], ['Letting a bill go to collections', 1]], pick: 8 },
+    { t: 'order', title: 'Follow the Paycheck', ask: 'Put a year of pay and taxes in order.', items: ['Fill out a W-4 on your first day', 'Your employer withholds taxes from each check', 'Your employer sends you a W-2 after the year ends', 'File a Form 1040 to see if you get a refund or owe'], why: 'W-4 starts the job, withholding happens all year, the W-2 sums it up, and the 1040 settles it.' },
+    { t: 'calc', title: 'Do the Payroll', gens: ['fica', 'dti', 'deduct', 'rent'] }
+  ],
+  paper: { title: 'Draw It: Your First Budget', code: '2480',
+    steps: ['You take home <b>$2,080 a month</b>. Draw a large circle and split it into a budget with at least five slices. Label each slice with a dollar amount. The total cannot go over $2,080.', 'Mark each slice <b>N</b> for need, <b>W</b> for want, or <b>S</b> for savings.', 'Someone takes $50 today instead of $70 next month. <b>Digit 1:</b> write 1 for anchoring, 2 for present bias, or 3 for loss aversion.', '<b>Digits 2, 3, and 4:</b> the most you should spend on rent plus utilities using the one-week rule. (Monthly pay x 12, then divide by 52.)'],
+    hint: 'Wanting the reward right now is the clue for Digit 1. For the rest, $2,080 x 12 = $24,960. Now divide by 52.', explain: 'which slice you would cut first if your hours were reduced, and why.' },
+  elev: [
+    ['Your gross pay is $1,000, and $215 is withheld. Your net pay is', '$785.', ['$215.', '$1,000.', '$1,215.', '$765.'], '$1,000 - $215 = $785.'],
+    ['Which loan is secured?', 'a car loan backed by the car', ['a credit card balance', 'a payday loan', 'a personal loan with no collateral', 'money borrowed from a friend'], 'The car is collateral.'],
+    ['Your insurance deductible is $500. Covered repairs cost $2,100. How much does insurance pay?', '$1,600', ['$500', '$2,100', '$2,600', '$0'], '$2,100 - $500 = $1,600.'],
+    ['Which plan usually has a LOWER monthly premium?', 'one with a higher deductible', ['one with a lower deductible', 'one with no deductible', 'one that covers more people', 'one that covers more types of damage'], 'You agree to pay more yourself if something happens, so the policy costs less each month.'],
+    ['Why is it a good idea to "pay yourself first"?', 'Savings happen before you can spend the money.', ['You do not have to pay rent.', 'It lowers your FICA tax.', 'It raises your gross pay.', 'It removes your need for a budget.'], 'Treating savings like a bill makes it a habit.'],
+    ['Paying only the minimum on a credit card usually means', 'you pay more interest over a longer time.', ['you pay no interest.', 'your balance is gone in one month.', 'your APR drops to zero.', 'your credit limit doubles.'], 'Much of each minimum payment goes to interest.'],
+    ['Kim pays $1,200 a month toward debt and earns $3,000 before taxes. Her debt-to-income ratio is', '40 percent, above the 36 percent guideline.', ['40 percent, below the 36 percent guideline.', '25 percent, below the 36 percent guideline.', '2.5 percent, below the 36 percent guideline.', '60 percent, above the 36 percent guideline.'], '$1,200 / $3,000 x 100 = 40 percent.'],
+    ['Your employer matches what you put in your 401(k), up to a limit. Why is this valuable?', 'The match is extra money for your retirement.', ['The match lowers your hourly pay.', 'The match must be repaid with interest.', 'The match is insured by the FDIC.', 'The match replaces Social Security.'], 'Skipping the match means passing up part of your pay.'],
+    ['Why does starting to save at 18 instead of 38 matter so much?', 'Compound interest has more time to grow.', ['Interest rates are always higher at 18.', 'Teens do not pay taxes.', 'Savings accounts close at age 38.', 'Inflation starts at age 38.'], 'Interest earns interest for 20 more years.'],
+    ['A friend wants a 72-month car loan because the payment is lower. What should you point out?', 'A longer loan usually costs more in total.', ['A longer loan always has a lower APR.', 'A longer loan has no interest.', 'The car will gain value.', 'The lender cannot take the car.'], 'Lower payments over more months usually mean more total interest.']
+  ] }
+];
+
+/* Shared figures: used on screen and in the printed tests, so both always match. */
+var FIG = (function () {
+  var F = 'font-family="Arial, Helvetica, sans-serif"';
+  function T(x, y, s, o) { o = o || {}; return '<text x="' + x + '" y="' + y + '" ' + F + ' font-size="' + (o.z || 16) + '" fill="#111"' + (o.b ? ' font-weight="bold"' : '') + ' text-anchor="' + (o.a || 'middle') + '"' + (o.r ? ' transform="rotate(' + o.r + ' ' + x + ' ' + y + ')"' : '') + '>' + s + '</text>'; }
+  function L(a, b, c, d, w, col, dash) { return '<line x1="' + a + '" y1="' + b + '" x2="' + c + '" y2="' + d + '" stroke="' + (col || '#111') + '" stroke-width="' + (w || 1) + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>'; }
+  function wrap(w, h, body, label) { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="' + label + '"><rect width="' + w + '" height="' + h + '" fill="#fff"/>' + body + '</svg>'; }
+  function axes(x0, y0, x1, y1, xm, ym, xs, ys, pre) {
+    var h = '', v, X = function (q) { return x0 + (x1 - x0) * q / xm; }, Y = function (q) { return y0 - (y0 - y1) * q / ym; };
+    for (v = 0; v <= xm; v += xs) { if (v) h += L(X(v), y0, X(v), y1, 1, '#d5d8de'); h += T(X(v), y0 + 18, v, { z: 15 }); }
+    for (v = ys; v <= ym; v += ys) { h += L(x0, Y(v), x1, Y(v), 1, '#d5d8de') + T(x0 - 8, Y(v) + 4, (pre || '') + v, { z: 15, a: 'end' }); }
+    return { h: h + L(x0, y0, x1, y0, 2) + L(x0, y0, x0, y1, 2), X: X, Y: Y };
+  }
+  function spline(p) {
+    var d = 'M' + p[0][0] + ' ' + p[0][1], i, a, b, c, e;
+    for (i = 0; i < p.length - 1; i++) { a = p[i - 1] || p[i]; b = p[i]; c = p[i + 1]; e = p[i + 2] || c;
+      d += ' C' + (b[0] + (c[0] - a[0]) / 8).toFixed(1) + ' ' + (b[1] + (c[1] - a[1]) / 8).toFixed(1) + ' ' + (c[0] - (e[0] - b[0]) / 8).toFixed(1) + ' ' + (c[1] - (e[1] - b[1]) / 8).toFixed(1) + ' ' + c[0].toFixed(1) + ' ' + c[1].toFixed(1); }
+    return d;
+  }
+  function ppc(f) {
+    var A = axes(64, 290, 440, 20, f.xmax, f.ymax, 5, 10), k, P = [], h = A.h;
+    for (k in f.pts) P.push([A.X(f.pts[k][0]), A.Y(f.pts[k][1])]);
+    h += '<path d="' + spline(P) + '" fill="none" stroke="#111" stroke-width="3"/>';
+    function dot(n, q) { return '<circle cx="' + A.X(q[0]) + '" cy="' + A.Y(q[1]) + '" r="5.5" fill="#111"/>' + T(A.X(q[0]) + 13, A.Y(q[1]) - 8, n, { z: 17, b: 1 }); }
+    for (k in f.pts) h += dot(k, f.pts[k]);
+    h += dot('F', f.F) + dot('G', f.G) + T(252, 328, f.x, { b: 1 }) + T(20, 155, f.y, { b: 1, r: -90 });
+    return wrap(460, 338, h, 'Production Possibilities Curve for ' + f.x + ' and ' + f.y);
+  }
+  function sd(f) {
+    var A = axes(64, 290, 440, 20, f.qmax, f.pmax, f.qstep, f.pstep, '$'), h = A.h;
+    function seg(c) { var p, pts = []; for (p = 0; p <= f.pmax; p += f.pstep / 2) { var q = c[0] + c[1] * p; if (q >= 0 && q <= f.qmax) pts.push([A.X(q), A.Y(p)]); }
+      /* keep a little space at the ends for labels */ return [pts[1], pts[pts.length - 2]]; }
+    var d = seg(f.d), s = seg(f.s);
+    h += L(d[0][0], d[0][1], d[1][0], d[1][1], 3) + L(s[0][0], s[0][1], s[1][0], s[1][1], 3);
+    h += T(d[0][0] + 12, d[0][1] - 8, 'D', { z: 18, b: 1 }) + T(s[1][0] + 14, s[1][1] + 2, 'S', { z: 18, b: 1 });
+    h += T(252, 328, 'Quantity of ' + f.good.toLowerCase(), { b: 1 }) + T(18, 155, 'Price', { b: 1, r: -90 });
+    return wrap(460, 338, h, 'Supply and demand graph for ' + f.good);
+  }
+  function cy(x) { return 0.5 + 0.12 * (x - 0.47) + 0.33 * Math.cos(2 * Math.PI * (x - 0.28) / 0.76); }
+  function cycle(plain) {
+    var x0 = 50, x1 = 480, y0 = 250, y1 = 20, h = '', d = '', i, X = function (x) { return x0 + (x1 - x0) * x; }, Y = function (v) { return y0 - (y0 - y1) * v; };
+    for (i = 0; i <= 100; i++) d += (i ? 'L' : 'M') + X(i / 100).toFixed(1) + ' ' + Y(cy(i / 100)).toFixed(1);
+    h += L(x0, y0, x1, y0, 2) + L(x0, y0, x0, y1, 2) + L(X(0), Y(0.42), X(1), Y(0.58), 2, '#777', '7 6') + '<path d="' + d + '" fill="none" stroke="' + (plain ? '#004AA0' : '#111') + '" stroke-width="' + (plain ? 5 : 3) + '"/>';
+    if (!plain) [['A', 0.02, 16, 14], ['B', 0.15, -16, -4], ['C', 0.283, 0, -12], ['D', 0.47, 16, -2], ['E', 0.657, 0, 22]].forEach(function (p) { h += '<circle cx="' + X(p[1]) + '" cy="' + Y(cy(p[1])) + '" r="5.5" fill="#111"/>' + T(X(p[1]) + p[2], Y(cy(p[1])) + p[3], p[0], { z: 17, b: 1 }); });
+    h += T(265, 274, 'Time', { b: 1 }) + T(22, 135, 'Real GDP', { b: 1, r: -90 });
+    return wrap(500, 284, h, 'Business cycle graph');
+  }
+  return { draw: function (f) { return f.type === 'ppc' ? ppc(f) : f.type === 'sd' ? sd(f) : cycle(); }, cycle: cycle, spline: spline,
+    title: function (f) { return f.type === 'ppc' ? 'Production Possibilities Curve' : f.type === 'sd' ? 'Supply and Demand: ' + f.good : 'Business Cycle'; } };
+})();
+
+/* ===================== HELPERS + SAVE ===================== */
+var KEY = 'hse-internship-v1', memSave = null;
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = ri(0, i), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+function n0(x) { return Number(x).toLocaleString('en-US'); }
+function usd(x) { return '$' + Number(x).toLocaleString('en-US', x % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {}); }
+function blank() { return { name: '', mute: false, hints: 0, fl: {}, tests: {}, suit: 0 }; }
+function load() { var r = null; try { r = localStorage.getItem(KEY); } catch (e) { r = memSave; } try { var o = JSON.parse(r), b = blank(), k; if (!o) return b; for (k in b) if (!(k in o)) o[k] = b[k]; return o; } catch (e) { return blank(); } }
+function save() { var r = JSON.stringify(S); try { localStorage.setItem(KEY, r); } catch (e) { memSave = r; } }
+var S = load();
+function fl(id) { return S.fl[id] || (S.fl[id] = { warm: false, desk: [], paper: '', elev: -1, run: 0 }); }
+function deskDone(f) { var n = 0, i; for (i = 0; i < 5; i++) if (fl(f.id).desk[i]) n++; return n; }
+function stars(f) { var p = fl(f.id); return [p.warm && deskDone(f) === 5, !!p.paper, p.elev >= 6]; }
+function starN() { var n = 0; FLOORS.forEach(function (f) { stars(f).forEach(function (s) { if (s) n++; }); }); return n; }
+function bestTest() { var b = -1, k; for (k in S.tests) (S.tests[k].done || []).forEach(function (d) { b = Math.max(b, d.right); }); return b; }
+function rank() { var n = starN(); if (n === 18 && bestTest() >= 32) return 'CEO'; return n >= 15 ? 'Vice President' : n >= 12 ? 'Director' : n >= 9 ? 'Manager' : n >= 6 ? 'Analyst' : n >= 3 ? 'Associate' : 'Intern'; }
+
+/* ===================== SOUND ===================== */
+var AC = null;
+function tone(fs, d, type, v) { if (S.mute) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); var t = AC.currentTime; fs.forEach(function (f, i) { var o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(v || 0.07, t + i * d); g.gain.exponentialRampToValueAtTime(0.0001, t + (i + 1) * d + 0.04); o.connect(g); g.connect(AC.destination); o.start(t + i * d); o.stop(t + (i + 1) * d + 0.06); }); } catch (e) { } }
+var snd = { ok: function () { tone([587, 880], 0.08); }, no: function () { tone([196, 147], 0.12, 'square', 0.04); }, ding: function () { tone([1047, 784], 0.25, 'sine', 0.09); }, win: function () { tone([523, 659, 784, 1047], 0.11); }, note: function () { tone([1175, 1568], 0.05, 'sine'); }, hit: function () { tone([160, 90], 0.1, 'sawtooth', 0.06); } };
+
+/* ===================== SHELL ===================== */
+var app = $('app'), leave = null;
+function screen(html) { if (leave) { leave(); leave = null; } app.innerHTML = html; window.scrollTo(0, 0); topbar(); }
+function on(sel, fn) { Array.prototype.forEach.call(app.querySelectorAll(sel), function (b, i) { b.addEventListener('click', function () { fn(b, i); }); }); }
+function topbar() {
+  $('top').innerHTML = '<div class="b">The Internship</div>' + (S.name ? '<span class="pill">' + rank() + '</span><span class="pill">Hints: ' + S.hints + '</span>' : '') + '<button class="pill" id="tbM">Sound: ' + (S.mute ? 'Off' : 'On') + '</button>';
+  $('tbM').onclick = function () { S.mute = !S.mute; save(); topbar(); };
+}
+function modal(h) { $('mbody').innerHTML = h; $('modal').classList.add('on'); Array.prototype.forEach.call($('mbody').querySelectorAll('[data-x]'), function (b) { b.onclick = closeM; }); }
+function closeM() { $('modal').classList.remove('on'); }
+$('modal').addEventListener('click', function (e) { if (e.target === $('modal')) closeM(); });
+function ask(title, text, yes, fn) { modal('<h2>' + title + '</h2><p>' + text + '</p><div class="row"><button class="btn red" id="mY">' + yes + '</button><button class="btn line" data-x>Cancel</button></div>'); $('mY').onclick = function () { closeM(); fn(); }; }
+
+/* ===================== TITLE + TOWER ===================== */
+function title() {
+  var w = '', r, c; for (r = 0; r < 7; r++) for (c = 0; c < 4; c++) w += '<rect x="' + (52 + c * 52) + '" y="' + (66 + r * 48) + '" width="34" height="32" fill="' + ((r * 5 + c * 3) % 4 === 0 ? '#ffc94d' : '#27406f') + '"/>';
+  screen('<div class="hero"><div><h1>The Internship</h1><p>You start in the mailroom. Review the whole semester, floor by floor, and work your way up to CEO before the final exam.</p>' +
+    (S.name ? '<p><b>Welcome back, ' + esc(S.name) + '.</b></p>' : '<label for="nm" style="display:block;margin-bottom:6px">First and last name</label><input class="inp" id="nm" maxlength="40" autocomplete="off">') +
+    '<p id="err" role="alert" style="min-height:24px;color:#ffc94d;margin:6px 0"></p><button class="btn red" id="go" style="font-size:20px;padding:15px 30px">' + (S.name ? 'Back to work' : 'Clock in') + '</button><p class="small" style="margin-top:16px">Your progress saves on this device, in this browser.</p></div>' +
+    '<div class="art"><svg viewBox="0 0 300 440" width="300" aria-hidden="true"><rect x="36" y="48" width="228" height="380" fill="#c6c8ce"/><rect x="44" y="56" width="212" height="372" fill="#12244a"/>' + w + '<rect x="126" y="396" width="48" height="32" fill="#C8102E"/><rect x="148" y="8" width="4" height="42" fill="#c6c8ce"/><path d="M152 8l40 12-40 12z" fill="#C8102E"/></svg></div></div>');
+  function go() { if (!S.name) { var v = $('nm').value.trim().replace(/\s+/g, ' '); if (v.length < 2) { $('err').textContent = 'Type your name to start.'; return; } S.name = v; save(); } snd.ding(); tower(); }
+  $('go').onclick = go; if ($('nm')) $('nm').onkeydown = function (e) { if (e.key === 'Enter') go(); };
+}
+function winHTML(f) { return '<div class="win" aria-label="' + stars(f).filter(Boolean).length + ' of 3 stars">' + stars(f).map(function (s) { return '<i class="' + (s ? 'on' : '') + '"></i>'; }).join('') + '</div>'; }
+function tower() {
+  var h = '<div class="tower"><div style="height:44px"></div><div class="roof"></div>', b = bestTest();
+  h += '<button class="flr board" id="bd"><span class="no">7</span><span><b>The Boardroom: Practice Tests</b><span class="s">Three full tests, 40 questions each, choices A to E' + (b >= 0 ? '. Best score: ' + b + ' of 40' : '') + '</span></span><span></span></button>';
+  FLOORS.slice().reverse().forEach(function (f) { h += '<button class="flr" data-f="' + f.id + '"><span class="no">' + f.id + '</span><span><b>' + f.dept + '</b><span class="s">' + f.unit + ': ' + f.title + '</span></span>' + winHTML(f) + '</button>'; });
+  h += '<div class="ground"></div></div><div class="row mid" style="margin-top:16px">' + PRACTICE.map(function (t) { var n = cnt(T(t.id).ans); return '<button class="btn red" data-pt="' + t.id + '">' + (n ? 'Resume ' : 'Take ') + t.name + '</button>'; }).join('') + '</div><p class="legend">Every floor is open, so start with the unit you know least. Each floor has three windows to light: Word Warm-Up plus Desk Work, the Team Task, and the Elevator Check.</p><div class="row mid"><button class="btn" id="pr">My performance review</button><button class="btn line" id="rs">Start over</button></div>';
+  screen(h); on('[data-f]', function (x) { floor(+x.getAttribute('data-f')); }); $('bd').onclick = board; on('[data-pt]', function (x) { exam(+x.getAttribute('data-pt')); }); $('pr').onclick = review;
+  $('rs').onclick = function () { ask('Erase all progress?', 'Floors, hints, and practice test scores on this device will be erased.', 'Erase', function () { var m = S.mute; S = blank(); S.mute = m; save(); title(); }); };
+}
+
+/* ===================== FLOOR ===================== */
+function F(id) { return FLOORS[id - 1]; }
+function floor(id) {
+  var f = F(id), p = fl(id), d = deskDone(f);
+  function st(ok, t) { return '<span class="st' + (ok ? ' ok' : '') + '">' + t + '</span>'; }
+  screen('<div class="row" style="margin-bottom:12px"><button class="btn line sm" id="bk">Back to the building</button><button class="btn line sm" id="wl">Word list</button></div><div class="paper"><div class="row" style="justify-content:space-between"><div><h2>Floor ' + id + ': ' + f.dept + '</h2><div class="mute">' + f.unit + ' · ' + f.boss + '</div></div>' + winHTML(f) + '</div><div class="stages">' +
+    '<button class="stage" data-s="warm"><b>1. Word Warm-Up</b><span>Match six terms, then answer six quick questions.</span>' + st(p.warm, p.warm ? 'Done. Play again for new words.' : 'Not started') + '</button>' +
+    '<button class="stage" data-s="desk"><b>2. Desk Work</b><span>' + f.desk.map(function (x) { return x.title; }).join(', ') + '.</span>' + st(d === 5, d + ' of 5 tasks done') + '</button>' +
+    '<button class="stage" data-s="paper"><b>3. Team Task</b><span>' + f.paper.title + '. Use paper and a classmate to find the door code.</span>' + st(p.paper, p.paper ? 'Door unlocked' : 'Locked') + '</button>' +
+    '<button class="stage" data-s="elev"><b>4. Elevator Check</b><span>Eight questions, one try each. Get 6 right to pass.</span>' + st(p.elev >= 6, p.elev < 0 ? 'Not taken' : 'Best: ' + p.elev + ' of 8') + '</button>' +
+    '<button class="stage extra" data-s="run" style="grid-column:1/-1;min-height:0"><b>Optional: Hallway Run</b><span>Find the keycard and dodge chairs, leaks, carts, and flying paper to earn hints. It gets harder on every floor. Skipping it never hurts your progress.</span>' + st(p.run, p.run ? 'Finished' : 'Not played') + '</button></div></div>');
+  $('bk').onclick = tower; $('wl').onclick = function () { modal('<h2>Word list: ' + f.title + '</h2><dl>' + f.vocab.map(function (v) { return '<dt>' + esc(v[0]) + '</dt><dd>' + esc(v[1]) + '</dd>'; }).join('') + '</dl><p><button class="btn" data-x>Close</button></p>'); };
+  on('[data-s]', function (b) { var s = b.getAttribute('data-s'); if (s === 'warm') warm(f); else if (s === 'desk') deskMenu(f); else if (s === 'paper') paper(f); else if (s === 'elev') elev(f); else run(f); });
+}
+function frame(f, label, frac) {
+  screen('<div class="row" style="margin-bottom:10px"><button class="btn line sm" id="bk">Leave</button><span>Floor ' + f.id + ' · ' + label + '</span></div><div class="bar"><i style="width:' + Math.round(frac * 100) + '%"></i></div><div class="paper" id="tk"></div>');
+  $('bk').onclick = function () { floor(f.id); }; return $('tk');
+}
+function finish(f, head, text, extra) { var b = frame(f, head, 1); snd.win(); b.innerHTML = '<h2>' + head + '</h2><p>' + text + '</p>' + (extra || '') + '<div class="row"><button class="btn red" id="ok">Back to the floor</button></div>'; $('ok').onclick = function () { floor(f.id); }; }
+function contBtn(el, label, fn) { var b = document.createElement('button'); b.className = 'btn red'; b.style.marginTop = '14px'; b.id = 'next'; b.textContent = label || 'Next'; b.onclick = fn; el.appendChild(b); try { b.focus({ preventScroll: true }); } catch (e) { } if (b.scrollIntoView) b.scrollIntoView({ block: 'nearest' }); }
+
+/* ----- one multiple choice question. retry=true lets students keep trying ----- */
+function mc(box, q, retry, cb) {
+  var first = true, over = false;
+  box.innerHTML = '<div class="q">' + q.s + '</div><div class="opts">' + q.o.map(function (o, i) { return '<button class="opt" data-i="' + i + '"><span class="k">' + 'ABCDE'[i] + '</span><span>' + esc(o) + '</span></button>'; }).join('') + '</div><div class="fb" aria-live="polite"></div>' + (S.hints > 0 ? '<button class="btn line sm" id="hint" style="margin-top:12px">Use a hint (' + S.hints + ' left)</button>' : '');
+  var bs = box.querySelectorAll('.opt'), fb = box.querySelector('.fb');
+  if ($('hint')) $('hint').onclick = function () { S.hints--; save(); topbar(); var w = []; Array.prototype.forEach.call(bs, function (b, i) { if (i !== q.a && !b.disabled) w.push(b); }); shuffle(w).slice(0, 2).forEach(function (b) { b.disabled = true; b.classList.add('gone'); }); this.remove(); };
+  Array.prototype.forEach.call(bs, function (b, i) { b.onclick = function () {
+    if (over) return;
+    if (i === q.a) { over = true; b.classList.add('right'); snd.ok(); fb.className = 'fb ok'; fb.innerHTML = '<b>Correct.</b> ' + esc(q.why); }
+    else { b.classList.add('wrong'); b.disabled = true; snd.no(); if (retry) { first = false; fb.className = 'fb no'; fb.textContent = 'Not that one. Try again.'; return; } first = false; over = true; bs[q.a].classList.add('right'); fb.className = 'fb no'; fb.innerHTML = '<b>The answer is ' + 'ABCDE'[q.a] + '.</b> ' + esc(q.why); }
+    Array.prototype.forEach.call(bs, function (x) { x.disabled = true; }); if ($('hint')) $('hint').remove(); contBtn(box, 'Next', function () { cb(first); });
+  }; });
+}
+function mk(s, c, w, why) { var o = shuffle([c].concat(w)); return { s: esc(s), o: o, a: o.indexOf(c), why: why }; }
+function vocabQ(f, v) {
+  var ot = shuffle(f.vocab.filter(function (x) { return x !== v; })).slice(0, 4);
+  return Math.random() < 0.5 ? mk('Which term means "' + v[1] + '"?', v[0], ot.map(function (x) { return x[0]; }), v[0] + ': ' + v[1] + '.') : mk('What does "' + v[0] + '" mean?', v[1], ot.map(function (x) { return x[1]; }), v[0] + ': ' + v[1] + '.');
+}
+function warm(f) {
+  var vs = shuffle(f.vocab), six = vs.slice(0, 6), rest = vs.slice(6, 12), i = -1, r = 0;
+  function step() {
+    i++; if (i > 6) { fl(f.id).warm = true; save(); return finish(f, 'Warm-up complete', 'You got ' + r + ' of 6 questions right on the first try.'); }
+    var b = frame(f, 'Word Warm-Up', i / 7);
+    if (i === 0) matchT(b, { title: 'Match the Terms', ask: 'Tap a term, then tap its meaning.', pairs: six.map(function (v) { return [v[0], v[1]]; }) }, step);
+    else mc(b, vocabQ(f, rest[i - 1]), true, function (ok) { if (ok) r++; step(); });
+  }
+  step();
+}
+function elev(f) {
+  var qs = shuffle(f.elev).slice(0, 8), i = 0, r = 0, miss = [];
+  function step() {
+    if (i === 8) { var p = fl(f.id), pass = r >= 6; if (r > p.elev) p.elev = r; save(); return finish(f, pass ? 'The elevator opens' : 'The elevator stays shut', 'You got ' + r + ' of 8. ' + (pass ? 'You passed this floor\'s check.' : 'You need 6 to pass. Read the notes below, then try again.'), miss.length ? '<h3>Study these</h3>' + miss.map(function (q) { return '<div class="rv"><b>' + esc(q[0]) + '</b><br>Answer: ' + esc(q[1]) + '<br><span class="mute">' + esc(q[3]) + '</span></div>'; }).join('') + '<br>' : ''); }
+    var q = qs[i], b = frame(f, 'Elevator Check · Question ' + (i + 1) + ' of 8', i / 8);
+    mc(b, mk(q[0], q[1], q[2], q[3]), false, function (ok) { if (ok) r++; else miss.push(q); i++; step(); });
+  }
+  step();
+}
+
+/* ===================== DESK WORK ===================== */
+function deskMenu(f) {
+  var b = frame(f, 'Desk Work', deskDone(f) / 5);
+  b.innerHTML = '<h2>Your desk</h2><p>Do these in any order. All five light the first window, along with the Word Warm-Up.</p><div class="opts">' + f.desk.map(function (d, i) { return '<button class="opt ' + (fl(f.id).desk[i] ? 'right' : '') + '" data-d="' + i + '"><span class="k">' + (i + 1) + '</span><span><b>' + d.title + '</b>' + (fl(f.id).desk[i] ? ' (done, play again)' : '') + '</span></button>'; }).join('') + '</div>';
+  on('[data-d]', function (x, i) { var t = f.desk[i], bx = frame(f, t.title, 0.5); TASK[t.t](bx, t, function () { fl(f.id).desk[i] = true; save(); snd.win(); deskMenu(f); }, f); });
+}
+function head(t) { return '<h2>' + t.title + '</h2><p>' + (t.ask || '') + '</p>'; }
+function setfb(b, c, h) { var e = b.querySelector('.fb'); e.className = 'fb ' + c; e.innerHTML = h; }
+function shk(e) { e.classList.remove('shake'); void e.offsetWidth; e.classList.add('shake'); }
+
+function matchT(b, t, done) {
+  var L = shuffle(t.pairs), R = shuffle(t.pairs), sel = null, n = 0;
+  b.innerHTML = head(t) + '<div class="two"><div class="col">' + L.map(function (p, i) { return '<button class="chip" data-l="' + i + '">' + esc(p[0]) + '</button>'; }).join('') + '</div><div class="col">' + R.map(function (p, i) { return '<button class="chip" data-r="' + i + '">' + esc(p[1]) + '</button>'; }).join('') + '</div></div><div class="fb" aria-live="polite"></div>';
+  var ls = b.querySelectorAll('[data-l]'), rs = b.querySelectorAll('[data-r]');
+  Array.prototype.forEach.call(ls, function (x, i) { x.onclick = function () { if (x.classList.contains('done')) return; if (sel !== null) ls[sel].classList.remove('sel'); sel = i; x.classList.add('sel'); }; });
+  Array.prototype.forEach.call(rs, function (x, i) { x.onclick = function () {
+    if (x.classList.contains('done')) return; if (sel === null) { setfb(b, 'tip', 'Tap something on the left first.'); return; }
+    if (L[sel][1] === R[i][1]) { ls[sel].classList.remove('sel'); ls[sel].classList.add('done'); x.classList.add('done'); sel = null; n++; snd.ok(); setfb(b, 'ok', n + ' of ' + L.length + ' matched.'); if (n === L.length) contBtn(b, 'Next', done); }
+    else { snd.no(); shk(x); setfb(b, 'no', 'Those do not go together. Try another match.'); }
+  }; });
+}
+var TASK = { match: matchT };
+TASK.sort = function (b, t, done) {
+  /* keep at least one card for every bin */
+  var items = [], pool = shuffle(t.items); t.bins.forEach(function (_, k) { for (var i = 0; i < pool.length; i++) if (pool[i][1] === k) { items.push(pool.splice(i, 1)[0]); break; } });
+  items = shuffle(items.concat(pool.slice(0, t.pick - items.length))); var i = 0, first = 0, tried = false;
+  b.innerHTML = head(t) + '<div class="card" id="cd"></div><div class="bins">' + t.bins.map(function (x) { return '<button class="bin">' + x + '</button>'; }).join('') + '</div><div class="fb" aria-live="polite"></div>';
+  function showC() { $('cd').textContent = items[i][0]; tried = false; }
+  Array.prototype.forEach.call(b.querySelectorAll('.bin'), function (x, k) { x.onclick = function () {
+    if (i >= items.length) return;
+    if (items[i][1] === k) { if (!tried) first++; snd.ok(); setfb(b, 'ok', '<b>' + esc(items[i][0]) + ':</b> ' + t.bins[k] + '. (' + (i + 1) + ' of ' + items.length + ')'); i++; if (i < items.length) showC(); else { $('cd').textContent = 'All sorted: ' + first + ' of ' + items.length + ' on the first try'; contBtn(b, 'Finish', done); } }
+    else { tried = true; snd.no(); shk($('cd')); setfb(b, 'no', 'Not ' + t.bins[k] + '. Try another.'); }
+  }; });
+  showC();
+};
+TASK.order = function (b, t, done) {
+  var sh = shuffle(t.items), n = 0; while (sh.join() === t.items.join()) sh = shuffle(t.items);
+  b.innerHTML = head(t) + '<div class="opts">' + sh.map(function (x) { return '<button class="opt"><span class="k"></span><span>' + esc(x) + '</span></button>'; }).join('') + '</div><div class="fb" aria-live="polite"></div>';
+  var bs = b.querySelectorAll('.opt');
+  Array.prototype.forEach.call(bs, function (x, i) { x.onclick = function () {
+    if (sh[i] === t.items[n]) { n++; x.disabled = true; x.classList.add('right'); x.querySelector('.k').textContent = n; snd.ok(); if (n === sh.length) { setfb(b, 'ok', '<b>That is the order.</b> ' + esc(t.why)); contBtn(b, 'Finish', done); } }
+    else { snd.no(); shk(x); setfb(b, 'no', 'Not yet. What comes ' + (n ? 'next' : 'first') + '?'); }
+  }; });
+};
+TASK.fix = function (b, t, done) {
+  var bad = shuffle(t.items.filter(function (x) { return x.length > 1; })), good = shuffle(t.items.filter(function (x) { return x.length === 1; }));
+  var list = shuffle(bad.slice(0, t.pick - 1).concat(good.slice(0, 1))), i = -1;
+  function step() {
+    i++; if (i === list.length) return done();
+    var it = list[i], isBad = it.length > 1, m = it[0].match(/^(.*?)\{(.*?)\}(.*)$/), opts = m ? m[2].split('|') : [], text = m ? m[1] + '\u0001' + m[3] : it[0];
+    b.innerHTML = '<h2>' + t.title + '</h2><p>Line ' + (i + 1) + ' of ' + list.length + '. Is it true or false? If it is false, tap the wrong words and fix them.</p><div class="memo">' + text.split(/(\s+)/).map(function (w) { if (!w.trim()) return ' '; return w.indexOf('\u0001') >= 0 ? '<button class="w" data-bad="1" disabled>' + esc(opts[0]) + '</button>' + esc(w.replace('\u0001', '')) : '<button class="w" disabled>' + esc(w) + '</button>'; }).join('') + '</div><div class="row" style="margin-top:14px" id="tf"><button class="btn" data-v="1">True</button><button class="btn" data-v="0">False</button></div><div class="chips" id="rep"></div><div class="fb" aria-live="polite"></div>';
+    function ok(msg) { snd.ok(); setfb(b, 'ok', msg); contBtn(b, 'Next', step); }
+    Array.prototype.forEach.call(b.querySelectorAll('[data-v]'), function (x) { x.onclick = function () {
+      var v = x.getAttribute('data-v') === '1';
+      if (v === isBad) { snd.no(); setfb(b, 'no', v ? 'Look again. Something in this line is wrong.' : 'Look again. This line is correct as written.'); return; }
+      $('tf').remove(); if (!isBad) return ok('<b>True.</b> Leave it as it is.');
+      setfb(b, 'tip', 'Right, it is false. Now tap the wrong word or words.'); Array.prototype.forEach.call(b.querySelectorAll('.w'), function (w) { w.disabled = false; w.onclick = function () {
+        if (!w.hasAttribute('data-bad')) { snd.no(); setfb(b, 'no', 'That part is fine. Find the part that makes it false.'); return; }
+        Array.prototype.forEach.call(b.querySelectorAll('.w'), function (z) { z.disabled = true; }); w.classList.add('hit'); setfb(b, 'tip', 'Found it. What should it say?');
+        $('rep').innerHTML = shuffle(opts.slice(1)).map(function (o) { return '<button class="chip">' + esc(o) + '</button>'; }).join('');
+        Array.prototype.forEach.call($('rep').children, function (c) { c.onclick = function () { if (c.textContent === opts[1]) { w.textContent = opts[1]; w.classList.remove('hit'); $('rep').innerHTML = ''; ok('<b>Fixed.</b> ' + esc(m[1] + opts[1] + m[3])); } else { snd.no(); shk(c); setfb(b, 'no', 'That does not make it true.'); } }; });
+      }; });
+    }; });
+  }
+  step();
+};
+function placer(b, ans, chips, done) {
+  var sel = null, n = 0, ch = $('chs'), slots = b.querySelectorAll('.slot');
+  ch.innerHTML = shuffle(chips.map(function (c, i) { return '<button class="chip" data-c="' + i + '">' + esc(c) + '</button>'; })).join('');
+  Array.prototype.forEach.call(ch.children, function (c) { c.onclick = function () { if (sel) sel.classList.remove('sel'); sel = c; c.classList.add('sel'); }; });
+  Array.prototype.forEach.call(slots, function (s, i) { s.onclick = function () {
+    if (s.classList.contains('full')) return; if (!sel) { setfb(b, 'tip', 'Tap a label first, then tap where it goes.'); return; }
+    var c = +sel.getAttribute('data-c'); if (ans[i] === c) { s.textContent = chips[c]; s.classList.add('full'); sel.remove(); sel = null; n++; snd.ok(); setfb(b, 'ok', n + ' of ' + slots.length + ' placed.'); if (n === slots.length) contBtn(b, 'Finish', done); } else { snd.no(); shk(s); setfb(b, 'no', 'That label does not go there.'); }
+  }; });
+}
+TASK.place = function (b, t, done) { b.innerHTML = head(t) + t.slots.map(function (s) { return '<div class="prow"><b>' + s + '</b><button class="slot">Tap to place</button></div>'; }).join('') + '<div class="chips" id="chs"></div><div class="fb" aria-live="polite"></div>'; placer(b, t.ans, t.chips, done); };
+TASK.flow = function (b, t, done) {
+  var sl = '<button class="slot" style="width:100%">?</button>';
+  b.innerHTML = head(t) + '<div class="flow"><div class="arr">Households pay for goods here &#8594;</div><div>' + sl + '</div><div class="arr">&#8594; Businesses receive ' + sl + '</div><div class="box">Households</div><div class="arr">Money flows one way.<br>Goods and resources flow the other way.</div><div class="box">Businesses</div><div class="arr">Households provide &#8594; ' + sl + '</div><div>' + sl + '</div><div class="arr">Businesses hire here and pay &#8594; ' + sl + '</div></div><div class="chips" id="chs"></div><div class="fb" aria-live="polite"></div>';
+  placer(b, [0, 1, 2, 3, 4], ['Product market', 'Money from sales', 'Land, labor, and capital', 'Factor market', 'Wages, rent, and profit'], done);
+};
+TASK.budget = function (b, t, done) {
+  var cut = t.items.map(function () { return false; });
+  b.innerHTML = head(t) + '<div id="bt"></div>' + t.items.map(function (x) { return '<button class="bl"><span>' + x[0] + '</span><span>' + usd(x[1]) + '</span><em>Cut</em></button>'; }).join('') + '<div class="fb" aria-live="polite"></div>'; var over = false;
+  function tot() { return t.items.reduce(function (a, x, i) { return a + (cut[i] ? 0 : x[1]); }, 0); }
+  function upd() { var d = tot() - t.income; $('bt').innerHTML = '<p style="font-size:19px"><b>Take-home pay: ' + usd(t.income) + '. Spending: ' + usd(tot()) + '.</b> ' + (d > 0 ? 'Over by ' + usd(d) + '.' : 'Balanced, with ' + usd(-d) + ' left over.') + '</p>'; return d; }
+  Array.prototype.forEach.call(b.querySelectorAll('.bl'), function (x, i) { x.onclick = function () {
+    if (over) return; if (t.items[i][2]) { snd.no(); shk(x); setfb(b, 'no', t.items[i][0] === 'Emergency fund' ? 'Protect savings. Cut a want instead.' : t.items[i][0] + ' is something she needs to live or work. Cut a want instead.'); return; }
+    cut[i] = !cut[i]; x.classList.toggle('cut', cut[i]); x.querySelector('em').textContent = cut[i] ? 'Put back' : 'Cut';
+    if (upd() <= 0) { over = true; snd.ok(); setfb(b, 'ok', '<b>Balanced.</b> She still covers her needs and her emergency fund.'); contBtn(b, 'Finish', done); } else setfb(b, 'tip', 'Still over budget. Keep looking for wants.');
+  }; }); upd();
+};
+
+/* ----- graph tasks ----- */
+function pt(svg, e) { var r = svg.getBoundingClientRect(), v = svg.viewBox.baseVal; return { x: (e.clientX - r.left) * v.width / r.width, y: (e.clientY - r.top) * v.height / r.height }; }
+function tx(x, y, s, o) { return '<text x="' + x + '" y="' + y + '" font-family="Trebuchet MS,Arial" font-size="17" font-weight="bold" text-anchor="middle" fill="#14213a" ' + (o || '') + '>' + s + '</text>'; }
+var AX = '<path d="M60 20V330H580" fill="none" stroke="#14213a" stroke-width="3"/>';
+function drag(svg, start, move) { var act = false; svg.addEventListener('pointerdown', function (e) { e.preventDefault(); act = start(pt(svg, e)) !== false; try { svg.setPointerCapture(e.pointerId); } catch (x) { } }); svg.addEventListener('pointermove', function (e) { if (act) move(pt(svg, e), false); }); function up(e) { if (act) { act = false; move(pt(svg, e), true); } } svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up); }
+TASK.ppc = function (b, t, done) {
+  var list = shuffle(t.items), z = list.filter(function (x) { return x[1] === 0; }).slice(0, 1), i = -1; list = shuffle(z.concat(list.filter(function (x) { return x[1] !== 0; }).slice(0, t.pick - 1)));
+  function P(k) { var p = []; for (var a = 0; a <= 12; a++) { var q = a / 12 * Math.PI / 2; p.push([60 + Math.sin(q) * 340 * k, 330 - Math.cos(q) * 210 * k]); } return FIG.spline(p); }
+  function step() {
+    i++; if (i === list.length) return done(); var it = list[i], v = 0, x0 = 0, v0 = 0, over = false;
+    b.innerHTML = head(t) + '<div class="card" style="margin-bottom:12px">' + it[0] + '</div><div class="gwrap"><svg viewBox="0 0 600 370">' + AX + tx(320, 358, 'Good 1') + tx(30, 175, 'Good 2', 'transform="rotate(-90 30 175)"') + '<path d="' + P(1) + '" fill="none" stroke="#9aa5ba" stroke-width="3" stroke-dasharray="8 7"/><path id="cu" d="' + P(1) + '" fill="none" stroke="#C8102E" stroke-width="7" stroke-linecap="round"/></svg></div><div class="row mid" style="margin-top:12px"><button class="btn line sm" data-m="-1">Inward</button><button class="btn line sm" data-m="0">No shift</button><button class="btn line sm" data-m="1">Outward</button><button class="btn red" id="ck">Check</button></div><div class="fb" aria-live="polite"></div>';
+    function set(q) { v = Math.max(-1, Math.min(1, q)); $('cu').setAttribute('d', P(1 + v * 0.28)); }
+    drag(b.querySelector('svg'), function (p) { if (over) return false; x0 = p.x - p.y; v0 = v; }, function (p, end) { var q = v0 + (p.x - p.y - x0) / 170; set(end ? (q > 0.35 ? 1 : q < -0.35 ? -1 : 0) : q); });
+    Array.prototype.forEach.call(b.querySelectorAll('[data-m]'), function (x) { x.onclick = function () { if (!over) set(+x.getAttribute('data-m')); }; });
+    $('ck').onclick = function () { if (over) return; if (Math.round(v) === it[1]) { over = true; this.disabled = true; snd.ok(); setfb(b, 'ok', '<b>Correct.</b> ' + it[2]); contBtn(b, 'Next', step); } else { snd.no(); setfb(b, 'no', 'Not quite. Ask yourself: did the economy gain resources, lose resources, or just use them differently?'); } };
+  } step();
+};
+TASK.sd = function (b, t, done) {
+  var list = shuffle(t.items), d = list.filter(function (x) { return x[1] === 'd'; }).slice(0, 2), s = list.filter(function (x) { return x[1] === 's'; }).slice(0, 2), i = -1; list = shuffle(d.concat(s));
+  function step() {
+    i++; if (i === list.length) return done(); var it = list[i], o = { d: 0, s: 0 }, cur = null, x0, v0, phase = 0;
+    b.innerHTML = head(t) + '<div class="card" style="margin-bottom:12px">' + it[0] + '</div><div class="gwrap"><svg viewBox="0 0 600 370">' + AX + tx(320, 358, 'Quantity') + tx(32, 175, 'Price', 'transform="rotate(-90 32 175)"') + '<path d="M180 50L460 300M180 300L460 50" stroke="#b4bccb" stroke-width="3" stroke-dasharray="8 7"/><circle cx="320" cy="175" r="6" fill="#9aa5ba"/><g id="gd"><path d="M180 50L460 300" stroke="#004AA0" stroke-width="7" stroke-linecap="round"/>' + tx(480, 312, 'D') + '</g><g id="gs"><path d="M180 300L460 50" stroke="#C8102E" stroke-width="7" stroke-linecap="round"/>' + tx(480, 48, 'S') + '</g><g id="mk"></g></svg></div><div class="row mid" id="ctl" style="margin-top:12px"><button class="btn line sm" data-m="d-1">Demand left</button><button class="btn line sm" data-m="d1">Demand right</button><button class="btn line sm" data-m="s-1">Supply left</button><button class="btn line sm" data-m="s1">Supply right</button><button class="btn red" id="ck">Check</button></div><div class="fb" aria-live="polite"></div>';
+    function set(k, v) { o[k] = Math.max(-1, Math.min(1, v)); $('g' + k).setAttribute('transform', 'translate(' + o[k] * 80 + ' 0)'); }
+    function only(k) { set(k === 'd' ? 's' : 'd', 0); }
+    /* a shift of 80 right moves the crossing 40 right and 35.7 up (demand) or down (supply) */
+    function eq() { var k = it[1], v = it[2]; return { x: 320 + 40 * v, y: 175 - (k === 'd' ? 1 : -1) * v * 80 * 250 / 280 / 2 }; }
+    function tapEq(p) { var e = eq(); if (Math.hypot(p.x - e.x, p.y - e.y) < 34) { phase = 2; snd.ok(); $('mk').innerHTML = '<circle cx="' + e.x + '" cy="' + e.y + '" r="10" fill="#12733a"/>'; var pu = it[1] === 'd' ? it[2] > 0 : it[2] < 0, qu = it[2] > 0; setfb(b, 'ok', '<b>Correct.</b> ' + (it[1] === 'd' ? 'Demand' : 'Supply') + (it[2] > 0 ? ' increases' : ' decreases') + ', so price ' + (pu ? 'rises' : 'falls') + ' and quantity ' + (qu ? 'rises' : 'falls') + '.'); contBtn(b, 'Next', step); } else { snd.no(); setfb(b, 'no', 'Tap the spot where the solid curves cross now.'); } }
+    drag(b.querySelector('svg'), function (p) { if (phase === 1) { tapEq(p); return false; } if (phase) return false; var dx = p.x - (180 + (p.y - 50) * 280 / 250) - o.d * 80, sx = p.x - (460 - (p.y - 50) * 280 / 250) - o.s * 80; cur = Math.abs(dx) < Math.abs(sx) ? 'd' : 's'; if (Math.min(Math.abs(dx), Math.abs(sx)) > 70) return false; only(cur); x0 = p.x; v0 = o[cur]; }, function (p, end) { var q = v0 + (p.x - x0) / 80; set(cur, end ? (q > 0.4 ? 1 : q < -0.4 ? -1 : 0) : q); });
+    Array.prototype.forEach.call(b.querySelectorAll('[data-m]'), function (x) { x.onclick = function () { if (phase) return; var m = x.getAttribute('data-m'), k = m.charAt(0); only(k); set(k, +m.slice(1)); }; });
+    $('ck').onclick = function () { if (o[it[1]] === it[2]) { phase = 1; snd.ok(); $('ctl').style.display = 'none'; setfb(b, 'tip', '<b>Correct shift.</b> Now tap the new equilibrium on the graph.'); } else { snd.no(); setfb(b, 'no', o.d === 0 && o.s === 0 ? 'Move one of the curves first.' : o[it[1]] === 0 ? 'Does this event change what buyers want or what sellers can offer?' : 'Right curve, wrong direction. Left means less, and right means more.'); } };
+  } step();
+};
+TASK.line = function (b, t, done) {
+  var i = -1;
+  function step() {
+    i++; if (i === t.items.length) return done(); var it = t.items[i], y = 175, over = false;
+    b.innerHTML = '<h2>' + t.title + '</h2><p>' + it[0] + ' Drag the gold line up or down.</p><div class="gwrap"><svg viewBox="0 0 600 370">' + AX + tx(320, 358, 'Quantity') + tx(32, 175, 'Price', 'transform="rotate(-90 32 175)"') + '<path d="M180 50L460 300" stroke="#004AA0" stroke-width="6"/><path d="M180 300L460 50" stroke="#C8102E" stroke-width="6"/>' + tx(480, 312, 'D') + tx(480, 48, 'S') + '<g id="gl"><path d="M60 0H560" stroke="#d99a00" stroke-width="9"/><circle cx="90" cy="0" r="15" fill="#d99a00"/></g></svg></div><div class="row mid" style="margin-top:12px"><button class="btn line sm" data-m="-25">Raise the line</button><button class="btn line sm" data-m="25">Lower the line</button><button class="btn red" id="ck">Check</button></div><div class="fb" aria-live="polite"></div>';
+    function set(v) { y = Math.max(60, Math.min(290, v)); $('gl').setAttribute('transform', 'translate(0 ' + y + ')'); } set(175);
+    drag(b.querySelector('svg'), function (p) { if (over) return false; set(p.y); }, function (p) { set(p.y); });
+    Array.prototype.forEach.call(b.querySelectorAll('[data-m]'), function (x) { x.onclick = function () { if (!over) set(y + +x.getAttribute('data-m')); }; });
+    $('ck').onclick = function () { var ok = it[1] === 'below' ? y > 195 : y < 155; if (ok) { over = true; this.disabled = true; snd.ok(); setfb(b, 'ok', '<b>Correct.</b> ' + it[2]); contBtn(b, 'Next', step); } else { snd.no(); setfb(b, 'no', 'That line would not cause the problem you need. Compare it with the equilibrium price.'); } };
+  } step();
+};
+TASK.tap = function (b, t, done) {
+  var Q = shuffle([['the peak', 'p'], ['the trough', 't'], ['an expansion', 'e'], ['a contraction', 'c'], ['where unemployment is usually the highest', 't'], ['where real GDP is falling', 'c']]), i = -1, NM = { p: 'the peak', t: 'the trough', e: 'an expansion', c: 'a contraction' };
+  function zone(x) { return Math.abs(x - 0.283) < 0.055 || x > 0.985 ? 'p' : Math.abs(x - 0.657) < 0.055 ? 't' : x > 0.283 && x < 0.657 ? 'c' : 'e'; }
+  function step() {
+    i++; if (i === Q.length) return done();
+    b.innerHTML = '<h2>' + t.title + '</h2><div class="card" style="margin-bottom:12px">Tap ' + Q[i][0] + '</div><div class="gwrap">' + FIG.cycle(true) + '</div><div class="fb" aria-live="polite"></div>'; var svg = b.querySelector('svg'), over = false;
+    svg.addEventListener('pointerdown', function (e) { e.preventDefault(); if (over) return; var p = pt(svg, e), x = (p.x - 50) / 430; if (x < 0 || x > 1) return; var z = zone(x); if (z === Q[i][1]) { over = true; snd.ok(); setfb(b, 'ok', '<b>Correct.</b> That is ' + NM[z] + '. (' + (i + 1) + ' of ' + Q.length + ')'); contBtn(b, 'Next', step); } else { snd.no(); setfb(b, 'no', 'You tapped ' + NM[z] + '. Try again.'); } });
+  } step();
+};
+
+/* ----- calculations: no skipping ----- */
+var GEN = {
+  oppcost: function () { var a = ri(8, 16) * 5, g = ri(2, 5) * 5, d = pick([4, 6, 8, 10]); return { q: 'A country is using all of its resources. It can make <b>' + a + ' chairs and 20 tables</b>, or <b>' + (a - g) + ' chairs and ' + (20 + d) + ' tables</b>. What is the opportunity cost, in chairs, of making the extra tables?', ans: g, work: 'Opportunity cost is what you give up. Compare the chairs in each choice: start with ' + a + ' and end with ' + (a - g) + '. Subtract.', why: a + ' - ' + (a - g) + ' = ' + g + ' chairs given up.' }; },
+  marginal: function () { var n = ri(10, 40), c = ri(20, 60), m = ri(2, 9); return { q: 'Making <b>' + n + ' candles</b> costs $' + c + ' in total. Making <b>' + (n + 1) + ' candles</b> costs $' + (c + m) + ' in total. What is the marginal cost of the last candle?', unit: '$', ans: m, work: 'Marginal cost is the cost of one more unit. Find how much the total cost went up when one more candle was made.', why: '$' + (c + m) + ' - $' + c + ' = $' + m + '.' }; },
+  gap: function () { var mid = ri(4, 8) * 50, k = pick([10, 20, 30, 40]), p = ri(4, 9), s = pick([-2, -1, 1, 2]), r = '', j; for (j = -2; j <= 2; j++) r += '<tr><td>$' + (p + j) + '</td><td>' + (mid - k * j) + '</td><td>' + (mid + k * j) + '</td></tr>'; var a = 2 * k * Math.abs(s); return { q: '<table class="d"><tr><th>Price</th><th>Quantity demanded</th><th>Quantity supplied</th></tr>' + r + '</table>At a price of <b>$' + (p + s) + '</b>, how many units is the shortage or surplus?', ans: a, work: 'Find the row for $' + (p + s) + '. Subtract the smaller quantity from the larger one.', why: 'The gap is ' + a + ' units. It is a ' + (s > 0 ? 'surplus, because quantity supplied is larger' : 'shortage, because quantity demanded is larger') + '.' }; },
+  urate: function () { var lf = ri(10, 50) * 1000, r = pick([4, 5, 6, 8, 10, 12]), u = lf * r / 100; return { q: 'A city has <b>' + n0(lf - u) + '</b> employed people and <b>' + n0(u) + '</b> unemployed people who are looking for work. What is the unemployment rate?', unit: '%', ans: r, work: 'Step 1: labor force = ' + n0(lf - u) + ' + ' + n0(u) + ' = ' + n0(lf) + '. Step 2: divide the unemployed by the labor force. Step 3: multiply by 100.', why: n0(u) + ' / ' + n0(lf) + ' x 100 = ' + r + ' percent.' }; },
+  infl: function () { var a = pick([100, 150, 200, 250, 300]), r = pick([2, 4, 6, 8, 10]), n = a + a * r / 100; return { q: 'The CPI was <b>' + a + '</b> last year and is <b>' + n + '</b> this year. What is the inflation rate?', unit: '%', ans: r, work: 'Change in the CPI: ' + n + ' - ' + a + ' = ' + (n - a) + '. Divide the change by last year\'s CPI, then multiply by 100.', why: (n - a) + ' / ' + a + ' x 100 = ' + r + ' percent.' }; },
+  percap: function () { var p = pick([4, 5, 10, 20, 25, 50]), c = ri(8, 60) * 1000; return { q: 'A country has a real GDP of <b>$' + n0(p * c / 1000) + ' billion</b> and a population of <b>' + p + ' million</b>. What is real GDP per capita?', unit: '$', ans: c, work: 'Write both as full numbers: $' + n0(p * c * 1e6) + ' and ' + n0(p * 1e6) + '. Divide real GDP by the population.', why: 'Real GDP per capita is ' + usd(c) + '.' }; },
+  reserve: function () { var d = ri(2, 18) * 500, r = pick([5, 10, 15, 20]), k = d * r / 100; return { q: 'A customer deposits <b>' + usd(d) + '</b>. The bank must keep <b>' + r + ' percent</b> in reserve. How much can it lend?', unit: '$', ans: d - k, work: 'Step 1: find the reserve: ' + usd(d) + ' x ' + r / 100 + ' = ' + usd(k) + '. Step 2: subtract the reserve from the deposit.', why: usd(d) + ' - ' + usd(k) + ' = ' + usd(d - k) + '.' }; },
+  invest: function () { var n = ri(2, 12) * 10, a, g; if (Math.random() < 0.5) { a = ri(20, 60); g = ri(3, 15); return { q: 'You buy <b>' + n + ' shares</b> at <b>$' + a + '</b> each and sell all of them at <b>$' + (a + g) + '</b> each. What is your capital gain?', unit: '$', ans: n * g, work: 'Gain on each share: $' + (a + g) + ' - $' + a + ' = $' + g + '. Multiply by the number of shares.', why: n + ' x $' + g + ' = ' + usd(n * g) + '.' }; } a = pick([2, 3, 4, 5, 6, 7]); g = pick([2, 3, 5, 10]); return { q: 'You own a <b>$1,000</b> par value bond with a <b>' + a + ' percent</b> coupon rate that matures in <b>' + g + ' years</b>. How much total interest will you earn if you keep it to maturity?', unit: '$', ans: 10 * a * g, work: 'Interest each year: $1,000 x ' + a / 100 + ' = $' + 10 * a + '. Multiply by the number of years.', why: '$' + 10 * a + ' x ' + g + ' = ' + usd(10 * a * g) + '.' }; },
+  fica: function () { var g = ri(5, 30) * 100, a = Math.round(g * 7.65) / 100; return { q: 'Your gross pay is <b>' + usd(g) + '</b>. FICA is <b>7.65 percent</b>. How much is withheld for FICA?', unit: '$', ans: a, tol: 0.011, work: 'Turn 7.65 percent into a decimal: 0.0765. Multiply your gross pay by 0.0765.', why: usd(g) + ' x 0.0765 = $' + a.toFixed(2) + '.' }; },
+  dti: function () { var i = ri(5, 12) * 500, r = pick([10, 20, 24, 30, 40, 44]), d = i * r / 100; return { q: 'You earn <b>' + usd(i) + '</b> a month before taxes and pay <b>' + usd(d) + '</b> a month toward debt. What is your debt-to-income ratio?', unit: '%', ans: r, work: 'Divide your debt payments by your gross monthly income: ' + usd(d) + ' / ' + usd(i) + '. Then multiply by 100.', why: 'The ratio is ' + r + ' percent, which is ' + (r > 36 ? 'above' : 'below') + ' the 36 percent guideline.' }; },
+  deduct: function () { var d = pick([250, 500, 750, 1000]), x = d + ri(4, 40) * 100; return { q: 'Your car insurance has a <b>' + usd(d) + ' deductible</b>. A covered crash causes <b>' + usd(x) + '</b> in damage. How much does the insurance company pay?', unit: '$', ans: x - d, work: 'You pay the deductible first. Insurance pays the rest. Subtract the deductible from the damage.', why: usd(x) + ' - ' + usd(d) + ' = ' + usd(x - d) + '.' }; },
+  rent: function () { var w = ri(10, 24) * 45, m = w * 52 / 12; return { q: 'You take home <b>' + usd(m) + '</b> a month. The one-week rule says rent plus utilities should cost no more than one week of take-home pay. What is the most you should spend?', unit: '$', ans: w, work: 'Step 1: find a year of pay: ' + usd(m) + ' x 12 = ' + usd(m * 12) + '. Step 2: divide by 52 weeks.', why: usd(m * 12) + ' / 52 = ' + usd(w) + '.' }; }
+};
+TASK.calc = function (b, t, done) {
+  var i = -1;
+  function step() {
+    i++; if (i === t.gens.length) return done(); var q = GEN[t.gens[i]](), tries = 0; last = q;
+    b.innerHTML = '<h2>' + t.title + '</h2><p>Problem ' + (i + 1) + ' of ' + t.gens.length + '. Work it out on paper, then type your answer.</p><div style="font-size:19px;margin-bottom:14px">' + q.q + '</div><div class="row">' + (q.unit === '$' ? '<b>$</b>' : '') + '<input class="inp" id="ci" inputmode="decimal" autocomplete="off" aria-label="Your answer" style="max-width:190px">' + (q.unit === '%' ? '<b>%</b>' : '') + '<button class="btn red" id="ck">Check</button></div><div class="fb" aria-live="polite"></div>';
+    function check() {
+      var r = $('ci').value.replace(/[$,%\s]/g, ''); if (r === '' || isNaN(+r)) { setfb(b, 'tip', 'Type a number.'); return; }
+      if (Math.abs(+r - q.ans) <= (q.tol || 0.001)) { $('ci').disabled = true; $('ck').disabled = true; snd.ok(); setfb(b, 'ok', '<b>Correct.</b> ' + q.why); contBtn(b, 'Next', step); return; }
+      tries++; snd.no(); setfb(b, tries > 1 ? 'no' : 'tip', '<b>Not yet. Here is how to set it up:</b> ' + q.work + (tries > 1 ? '<br><br><b>Still stuck? Raise your hand for Mr. Moon or ask a classmate.</b> You need the right answer to move on.' : ''));
+    }
+    $('ck').onclick = check; $('ci').onkeydown = function (e) { if (e.key === 'Enter') check(); };
+  } step();
+};
+var last = null;
+
+/* ===================== TEAM TASK (paper + partner) ===================== */
+function paper(f) {
+  var p = f.paper, b = frame(f, 'Team Task', 0.5), tries = 0;
+  b.innerHTML = '<h2>' + p.title + '</h2><p>Grab paper and a pencil. Work with a classmate and compare answers as you go. Your answers make the door code.</p><ol class="steps">' + p.steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol><p><b>Explain it out loud.</b> Tell your classmate ' + p.explain + ' They type their initials when your explanation makes sense.</p><div class="row"><label>Door code<br><input class="inp" id="dc" inputmode="numeric" autocomplete="off" maxlength="6" style="max-width:170px"></label><label>Classmate\'s initials<br><input class="inp" id="in" autocomplete="off" maxlength="4" style="max-width:170px"></label><button class="btn red" id="ck" style="align-self:flex-end">Unlock</button></div><div class="fb" aria-live="polite"></div>';
+  $('ck').onclick = function () {
+    var c = $('dc').value.replace(/\D/g, ''), n = $('in').value.trim();
+    if (c !== p.code) { tries++; snd.no(); setfb(b, tries > 1 ? 'no' : 'tip', '<b>The door stays locked.</b> ' + p.hint + (tries > 1 ? '<br><br>Compare your paper with another group, or raise your hand for Mr. Moon.' : '')); return; }
+    if (!/^[A-Za-z.\s]{2,4}$/.test(n)) { setfb(b, 'tip', 'The code works. Now explain it to a classmate and have them type their initials.'); return; }
+    fl(f.id).paper = n.toUpperCase(); save(); finish(f, 'Door unlocked', 'Signed off by ' + esc(n.toUpperCase()) + '. Keep your drawing to study for the final.');
+  };
+}
+
+/* ===================== BOARDROOM: PRACTICE TESTS ===================== */
+function T(id) { return S.tests[id] || (S.tests[id] = { ans: {}, flag: {}, i: 0, done: [] }); }
+function cnt(o) { var n = 0, k; for (k in o) if (o[k] !== null && o[k] !== false && o[k] !== undefined) n++; return n; }
+function board() {
+  screen('<div class="row" style="margin-bottom:12px"><button class="btn line sm" id="bk">Back to the building</button></div><div class="paper"><h2>The Boardroom: Practice Tests</h2><p>Each practice test has 40 questions and five choices. You get your score and explanations after you submit, just like a real test. You can leave and come back, and your answers will be saved.</p><div class="stages" style="grid-template-columns:1fr">' + PRACTICE.map(function (t) { var s = T(t.id), n = cnt(s.ans), b = s.done.reduce(function (a, d) { return Math.max(a, d.right); }, -1); return '<button class="stage" data-t="' + t.id + '" style="min-height:0"><b>' + t.name + '</b><span class="st">' + (n ? 'In progress: ' + n + ' of 40 answered' : b >= 0 ? 'Best: ' + b + ' of 40. Tap to retake.' : 'Not started') + '</span></button>' + (b >= 0 ? '<button class="btn line sm" data-r="' + t.id + '" style="justify-self:start">See my last results for ' + t.name + '</button>' : ''); }).join('') + '</div></div>');
+  $('bk').onclick = tower; on('[data-t]', function (b) { exam(+b.getAttribute('data-t')); }); on('[data-r]', function (b) { results(+b.getAttribute('data-r')); });
+}
+function exam(id) {
+  var t = PRACTICE[id - 1], s = T(id), q = t.items[s.i], f = q.fig ? t.figs[q.fig] : null;
+  screen('<div class="row" style="margin-bottom:10px"><button class="btn line sm" id="bk">Save and leave</button><span>' + t.name + ' · ' + cnt(s.ans) + ' of 40 answered</span></div><div class="paper"><div class="mute small">Question ' + q.n + ' of 40 · ' + F(q.u).unit + '</div>' + (f ? '<div class="fig">' + FIG.draw(f) + '</div>' : '') + '<div class="q">' + esc(q.s) + '</div><div class="opts">' + q.o.map(function (o, i) { return '<button class="opt' + (s.ans[q.n] === i ? ' sel' : '') + '" data-i="' + i + '" aria-pressed="' + (s.ans[q.n] === i) + '"><span class="k">' + 'ABCDE'[i] + '</span><span>' + esc(o) + '</span></button>'; }).join('') + '</div><div class="row" style="margin-top:16px"><button class="btn line" id="pv"' + (s.i ? '' : ' disabled') + '>Previous</button><button class="btn" id="nx"' + (s.i < 39 ? '' : ' disabled') + '>Next</button><button class="btn line" id="fg">' + (s.flag[q.n] ? 'Remove flag' : 'Flag for later') + '</button><button class="btn red" id="sb" style="margin-left:auto">Submit test</button></div><div class="nav">' + t.items.map(function (x) { return '<button data-n="' + x.n + '" aria-label="Question ' + x.n + (s.ans[x.n] >= 0 ? ', answered' : '') + (s.flag[x.n] ? ', flagged' : '') + '" class="' + (s.ans[x.n] >= 0 ? 'a ' : '') + (s.flag[x.n] ? 'f ' : '') + (x.n === q.n ? 'cur' : '') + '">' + x.n + '</button>'; }).join('') + '</div></div>');
+  function go(i) { s.i = i; save(); exam(id); }
+  on('[data-i]', function (b, i) { s.ans[q.n] = i; save(); Array.prototype.forEach.call(app.querySelectorAll('.opt'), function (x, k) { x.classList.toggle('sel', k === i); x.setAttribute('aria-pressed', k === i); }); app.querySelector('.nav .cur').classList.add('a'); });
+  on('[data-n]', function (b, i) { go(i); }); $('bk').onclick = function () { save(); board(); }; $('pv').onclick = function () { go(s.i - 1); }; $('nx').onclick = function () { go(s.i + 1); }; $('fg').onclick = function () { s.flag[q.n] = !s.flag[q.n]; save(); exam(id); };
+  $('sb').onclick = function () { var left = 40 - cnt(s.ans), fl2 = cnt(s.flag); ask('Submit ' + t.name + '?', (left ? 'You have <b>' + left + '</b> unanswered question' + (left > 1 ? 's' : '') + '. Blank answers count as wrong. ' : 'All 40 questions are answered. ') + (fl2 ? 'You flagged ' + fl2 + '.' : ''), 'Submit', function () {
+    var by = {}, r = 0; t.items.forEach(function (x) { by[x.u] = by[x.u] || [0, 0]; by[x.u][1]++; if (s.ans[x.n] === x.a) { r++; by[x.u][0]++; } }); s.done.push({ right: r, by: by, ans: s.ans, at: new Date().toISOString() }); if (s.done.length > 5) s.done.shift(); s.ans = {}; s.flag = {}; s.i = 0; save(); (r >= 32 ? snd.win : snd.ding)(); results(id); }); };
+}
+function bars(by) { return FLOORS.map(function (f) { var v = by[f.id]; if (!v || !v[1]) return ''; var p = Math.round(v[0] / v[1] * 100); return '<div class="sec"><span>' + f.unit + '<br><span class="mute small">' + f.title + '</span></span><div class="tr"><i class="' + (p < 75 ? 'low' : '') + '" style="width:' + p + '%"></i></div><b>' + v[0] + '/' + v[1] + '</b></div>'; }).join(''); }
+function weak(by) { return FLOORS.filter(function (f) { return by[f.id] && by[f.id][0] / by[f.id][1] < 0.75; }).sort(function (a, b) { return by[a.id][0] / by[a.id][1] - by[b.id][0] / by[b.id][1]; }); }
+function results(id) {
+  var t = PRACTICE[id - 1], d = T(id).done[T(id).done.length - 1], w = weak(d.by), miss = t.items.filter(function (q) { return d.ans[q.n] !== q.a; });
+  screen('<div class="row" style="margin-bottom:12px"><button class="btn line sm" id="bk">Back to the Boardroom</button></div><div class="paper"><h2>' + t.name + ': ' + d.right + ' of 40 (' + Math.round(d.right / 40 * 100) + '%)</h2><h3 style="margin-top:14px">Score by unit</h3>' + bars(d.by) + (w.length ? '<p><b>Study these floors next:</b></p><div class="row">' + w.slice(0, 3).map(function (f) { return '<button class="btn sm" data-f="' + f.id + '">Floor ' + f.id + ': ' + f.title + '</button>'; }).join('') + '</div>' : '<p><b>Every unit is at 75 percent or higher.</b></p>') + '<h3 style="margin-top:20px">' + (miss.length ? 'Questions to review (' + miss.length + ')' : 'A perfect score') + '</h3>' + miss.map(function (q) { var a = d.ans[q.n]; return '<div class="rv">' + (q.fig ? '<div class="fig">' + FIG.draw(t.figs[q.fig]) + '</div>' : '') + '<b>' + q.n + '. ' + esc(q.s) + '</b><br>Your answer: ' + (a >= 0 ? 'ABCDE'[a] + '. ' + esc(q.o[a]) : 'blank') + '<br><span style="color:var(--ok);font-weight:bold">Correct answer: ' + 'ABCDE'[q.a] + '. ' + esc(q.o[q.a]) + '</span><br>' + esc(q.why) + '</div>'; }).join('') + '</div>');
+  $('bk').onclick = board; on('[data-f]', function (b) { floor(+b.getAttribute('data-f')); });
+}
+
+/* ===================== PERFORMANCE REVIEW ===================== */
+function review() {
+  var by = {}, any = false, w; FLOORS.forEach(function (f) { by[f.id] = [0, 0]; if (fl(f.id).elev >= 0) { by[f.id][0] += fl(f.id).elev; by[f.id][1] += 8; any = true; } });
+  PRACTICE.forEach(function (t) { var d = T(t.id).done; if (d.length) { any = true; var x = d[d.length - 1].by; for (var k in x) { by[k][0] += x[k][0]; by[k][1] += x[k][1]; } } }); w = weak(by);
+  screen('<div class="row" style="margin-bottom:12px"><button class="btn line sm" id="bk">Back to the building</button></div><div class="paper"><div class="mute small">HSE Indiana Economics · Mr. Moon · Semester Review</div><h2>Performance Review: ' + esc(S.name) + '</h2><p style="font-size:20px"><b>' + rank() + '</b> · ' + starN() + ' of 18 windows lit</p>' +
+    FLOORS.map(function (f) { var s = stars(f), p = fl(f.id); return '<div class="kv"><span>Floor ' + f.id + ': ' + f.title + '</span><b>Desk ' + (s[0] ? 'done' : deskDone(f) + '/5') + ' · Team ' + (p.paper ? esc(p.paper) : 'no') + ' · Elevator ' + (p.elev < 0 ? 'not taken' : p.elev + '/8') + '</b></div>'; }).join('') +
+    PRACTICE.map(function (t) { var d = T(t.id).done; return '<div class="kv"><span>' + t.name + '</span><b>' + (d.length ? 'Best ' + d.reduce(function (a, x) { return Math.max(a, x.right); }, 0) + '/40 · Latest ' + d[d.length - 1].right + '/40' : 'Not taken') + '</b></div>'; }).join('') +
+    (any ? '<h3 style="margin-top:18px">Where you stand by unit</h3>' + bars(by) + (w.length ? '<p><b>Study first:</b> ' + w.slice(0, 2).map(function (f) { return f.unit + ', ' + f.title; }).join('; ') + '.</p>' : '<p><b>Every unit you have tested is at 75 percent or higher.</b></p>') : '<p>Take an Elevator Check or a practice test to see which units to study first.</p>') +
+    '<p class="mute small">To make CEO, light all 18 windows and score 32 or higher on a practice test. Ungraded practice. Shown ' + new Date().toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }) + '.</p></div>'); $('bk').onclick = tower;
+}
+
+/* ===================== HALLWAY RUN (optional isometric level) =====================
+   Maps read top (elevator) to bottom (start), 9 tiles wide.
+   D desk, P plant, W cooler, C coffee spill, w leak that turns on and off, * sticky note,
+   L / R copiers that fire across the hall, h rolling chair (side to side), c mail cart (up and down),
+   M manager who chases you, K keycard that unlocks the elevator, B checkpoint row, S start, E elevator */
+var LV = [
+ /* 1 Mailroom: learn the hazards, one at a time, but every one blocks the way */
+ ['....E....', '.........', 'h........', '.........', 'DDDDDDwDD', '.........', '*.C.C.C..', '.........', '.C.C.C.C.', '.........', 'DDwDDDDDD', '.........', '.......h.', 'K........', '.........', 'DDDDDD.DD', 'BBBBBBBBB', '.........', 'L........', '.........', '........R', '....*....', 'L........', '.........', 'DD.DDDDDD', '.........', '....h....', '.........', 'DDDDDD.DD', '.......*.', '.C.C.C.C.', '.........', '....S....'],
+ /* 2 Trading Desk: crossfire and double chairs */
+ ['....E....', '.........', 'L........', '........R', '.........', 'DDDDwDDDD', '.........', 'h........', '.......h.', '.........', 'DwDDDDDDD', '.........', '..C.C.C.K', '.........', 'L........', '.*.......', '........R', '.........', 'DDDDDDDwD', 'BBBBBBBBB', '.........', '....h....', '*........', 'DDDDD.DDD', '.........', 'L........', '........R', 'L........', '.........', 'DD.DDDDDD', '.........', '.C.C.C.C.', '.......*.', 'C.C.C.C.C', '.........', '....S....'],
+ /* 3 Legal: the manager guards the keycard */
+ ['....E....', '.........', 'h........', '.......h.', '.........', 'DDDDwwDDD', '.........', 'L........', '........R', '.........', 'DDDDDDD.D', '.........', '*...P....', '.........', 'K..M.....', '.........', '....P....', '.........', 'DDDDDDDwD', 'BBBBBBBBB', '.........', '.C.C.C.C.', '.........', 'DwDDDDDDD', '.........', '....h....', '.*.......', '.......h.', '.........', 'DDDDDDwDD', '.........', 'L........', '........R', '.......*.', 'L........', '.........', '....S....'],
+ /* 4 Data Center: mail carts in narrow lanes */
+ ['....E....', '.........', 'L........', '........R', 'L........', '.........', 'DDDDDDwDD', '.........', 'K..P.....', '.....M...', '...P.....', '.........', 'DDwDDDDDD', '.........', 'DDDD...DD', 'DDDD...DD', 'DDDD.c.DD', 'DDDD...DD', 'DDDD*..DD', '.........', 'BBBBBBBBB', '.........', 'h........', '.......h.', '.........', 'DwDDDDDDD', '.........', 'DD...DDDD', 'DD...DDDD', 'DD.c.DDDD', 'DD...DDDD', 'DD..*DDDD', '.........', '........R', 'L........', '........R', '.......*.', 'C.C.C.C.C', '.........', '....S....'],
+ /* 5 Finance: combined hazards */
+ ['....E....', '.........', 'h........', '........R', '.......h.', '.........', 'DDDDDDDwD', '.........', '.M.....*.', '....P....', '.........', '...P...K.', '.........', 'DwDDDDDDD', '.........', 'L........', 'C.C.C.C.C', '........R', '.........', 'DDDDwDDDD', 'BBBBBBBBB', '.........', 'DD...DDDD', 'DD...DDDD', 'DD.c.DDDD', 'DD...DDDD', 'DD*..DDDD', '.........', 'L........', '....h....', '........R', '.........', 'DDDDDDDwD', '.........', '.......h.', '*........', 'h........', '.........', 'DDwDDDDDD', '.........', 'C.C.C.C.C', '.........', '....S....'],
+ /* 6 Human Resources: two managers and everything else */
+ ['....E....', '.........', 'L........', '....h....', '........R', '.........', 'DDDwDDDDD', '.........', '........M', '..P......', 'K.....P..', '.........', 'DDDDDDDwD', '.........', 'h........', 'L........', '.......h.', '.........', 'DwDDDDDDD', '.*.......', 'BBBBBBBBB', '.........', 'DDDDD...D', 'DDDDD...D', 'DDDDD.c.D', 'DDDDD...D', 'DDDDD..*D', '.........', '.M..P....', '.........', '....P....', '.........', 'DDDDDDwDD', '.........', 'L........', 'C.C.C.C.C', '........R', '.........', 'DDwDDDDDD', '.........', '.......h.', '*........', 'h........', '.........', '....S....']
+];
+var SUITS = [['Mailroom blue', '#2f6fd0'], ['HSE royal', '#004AA0'], ['Courtroom gray', '#6d7688'], ['Data green', '#1f7a52'], ['Finance gold', '#b98a12'], ['Executive red', '#C8102E'], ['Boardroom black', '#1d222e']];
+function run(f) {
+  var b = frame(f, 'Hallway Run', 0), map = LV[f.id - 1].map(function (r) { return r.split(''); }), R = map.length, C = 9, HW = 36, HH = 18, W = 760, H = 480;
+  b.style.padding = '10px'; b.innerHTML = '<div class="row" style="justify-content:space-between;margin-bottom:8px"><b id="hud"></b><button class="btn line sm" id="ps">Pause</button></div><div class="runbox"><canvas id="cv"></canvas><div class="over" id="ov"></div></div><p class="small mute" style="margin:8px 4px 0">Arrow keys or WASD. On an iPad, press and drag anywhere on the hallway. The elevator is up and to the right.</p>';
+  var cv = $('cv'), g = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1), P, en, notes, shots, t, hearts, inv, hits, card, cpRow, cpOn, cpMade, state = 'wait', raf = 0, lt = 0, keys = {}, joy = null, suit = SUITS[Math.min(S.suit, 6)][1];
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.aspectRatio = W + '/' + H;
+  function solid(c, r) { var q = map[Math.round(r)] && map[Math.round(r)][Math.round(c)]; return !q || 'DPWLR'.indexOf(q) >= 0; }
+  /* Harder on every floor: chairs, paper, and managers speed up, and copiers reload faster. */
+  var SP = { chair: 2.5 + f.id * 0.25, cart: 2.6 + f.id * 0.2, paper: 4.8 + f.id * 0.3, reload: 1.9 - f.id * 0.1, boss: 2.3 + f.id * 0.15 };
+  map.forEach(function (row, r) { if (row[0] === 'B') cpRow = r; });
+  function hazards() { en = []; shots = []; t = 0; map.forEach(function (row, r) { row.forEach(function (x, c) {
+    if (x === 'C' || x === 'w') en.push({ k: x, c: c, r: r, ph: (r % 3) * 0.7 });
+    if (x === 'h') en.push({ k: 'h', c: c, r: r, d: c > 4 ? -1 : 1, v: SP.chair });
+    if (x === 'c') en.push({ k: 'c', c: c, r: r, r0: r, d: 1, v: SP.cart });
+    if (x === 'M') en.push({ k: 'M', c: c, r: r, c0: c, r0: r, mad: false });
+    if (x === 'L' || x === 'R') en.push({ k: 'L', c: c, r: r, d: x === 'L' ? 1 : -1, n: 0.6 + (r % 3) * 0.45 }); }); }); }
+  function reset() { hazards(); notes = []; hearts = 3; inv = 0; hits = 0; card = false; cpOn = false; map.forEach(function (row, r) { row.forEach(function (x, c) { if (x === 'S') P = { c: c, r: r, w: 0, f: 1 }; if (x === '*') notes.push({ c: c, r: r }); }); }); }
+  function wet(e, now) { var q = (now + e.ph) % 2.1; return q < 1.15 ? 2 : q > 1.7 ? 1 : 0; }
+  function free(c, r) { var a = 0.27; return !solid(c - a, r - a) && !solid(c + a, r - a) && !solid(c - a, r + a) && !solid(c + a, r + a); }
+  /* If a desk corner blocks the way but the tile ahead is open, slide toward the middle of the gap. */
+  function move(P, dc, dr) {
+    var q, lim;
+    if (free(P.c + dc, P.r)) P.c += dc; else if (Math.abs(dc) >= Math.abs(dr) && !solid(Math.round(P.c) + Math.sign(dc), P.r)) { lim = Math.abs(dc); q = Math.round(P.r) - P.r; P.r += Math.max(-lim, Math.min(lim, q)); }
+    if (free(P.c, P.r + dr)) P.r += dr; else if (Math.abs(dr) >= Math.abs(dc) && !solid(P.c, Math.round(P.r) + Math.sign(dr))) { lim = Math.abs(dr); q = Math.round(P.c) - P.c; P.c += Math.max(-lim, Math.min(lim, q)); }
+  }
+  function hurt() { if (inv > 0) return; hearts--; hits++; inv = 1.0; snd.hit(); if (hearts <= 0) end(false); }
+  function clear(a, b) { var n = 12, i; for (i = 1; i < n; i++) if (solid(a.c + (b.c - a.c) * i / n, a.r + (b.r - a.r) * i / n)) return false; return true; }
+  /* Moves every hazard one step and reports whether the player was touched. */
+  function tick(en, shots, P, t, dt) {
+    var hit = false, i, s;
+    en.forEach(function (e) {
+      if (e.k === 'h') { var n = e.c + e.d * e.v * dt; if (solid(n + e.d * 0.45, e.r) || n < 0.1 || n > C - 1.1) e.d *= -1; else e.c = n; }
+      if (e.k === 'c') { var q = e.r + e.d * e.v * dt; if (solid(e.c, q + e.d * 0.5) || Math.abs(q - e.r0) > 3) e.d *= -1; else e.r = q; }
+      if (e.k === 'M') { e.mad = Math.hypot(P.c - e.c, P.r - e.r) < 4.3 && Math.abs(P.r - e.r0) < 4.6 && clear(e, P); var tc = e.mad ? P.c : e.c0, tr = e.mad ? P.r : e.r0, l = Math.hypot(tc - e.c, tr - e.r); if (l > 0.05) { var mc = (tc - e.c) / l * SP.boss * dt, mr = (tr - e.r) / l * SP.boss * dt; if (!solid(e.c + mc + Math.sign(mc) * 0.3, e.r)) e.c += mc; if (!solid(e.c, e.r + mr + Math.sign(mr) * 0.3)) e.r += mr; } }
+      if (e.k === 'L') { e.n -= dt; if (e.n <= 0) { e.n += SP.reload; shots.push({ c: e.c + e.d * 0.5, r: e.r, d: e.d }); } return; }
+      if (e.k === 'w' && wet(e, t) !== 2) return;
+      if (Math.hypot(e.c - P.c, e.r - P.r) < (e.k === 'C' ? 0.55 : e.k === 'w' ? 0.6 : 0.62)) hit = true;
+    });
+    for (i = shots.length - 1; i >= 0; i--) { s = shots[i]; s.c += s.d * SP.paper * dt; if (Math.hypot(s.c - P.c, s.r - P.r) < 0.45) { hit = true; shots.splice(i, 1); } else if (s.c < -0.4 || s.c > C - 0.6) shots.splice(i, 1); }
+    return hit;
+  }
+  function upd(dt) {
+    t += dt; inv = Math.max(0, inv - dt); var x = 0, y = 0;
+    if (keys.ArrowLeft || keys.a) x--; if (keys.ArrowRight || keys.d) x++; if (keys.ArrowUp || keys.w) y--; if (keys.ArrowDown || keys.s) y++;
+    if (joy) { var jx = joy.x - joy.ox, jy = joy.y - joy.oy, l = Math.hypot(jx, jy); if (l > 8) { x = jx / l; y = jy / l; } }
+    var m = Math.hypot(x, y); if (m) { x /= m; y /= m; var sx = x * 168 / HW, sy = y * 112 / HH, dc = (sx + sy) / 2 * dt, dr = (sy - sx) / 2 * dt; if (!joy && Math.abs(Math.abs(x) - Math.abs(y)) < 0.01) { dc = x === y ? Math.sign(x) * 3.9 * dt : 0; dr = x === y ? 0 : Math.sign(y) * 3.9 * dt; } move(P, dc, dr); P.w += dt * 10; if (x) P.f = x > 0 ? 1 : -1; } else P.w = 0;
+    var h = tick(en, shots, P, t, dt); if (h) hurt();
+    if (!card) map.forEach(function (row, rr) { row.forEach(function (k, cc) { if (k === 'K' && Math.hypot(cc - P.c, rr - P.r) < 0.6) { card = true; snd.ding(); } }); });
+    if (!cpOn && P.r <= cpRow + 0.3) { cpOn = true; cpMade = { c: P.c, r: cpRow }; snd.ok(); }
+    notes = notes.filter(function (n) { if (Math.hypot(n.c - P.c, n.r - P.r) < 0.6) { snd.note(); return false; } return true; });
+    if (state === 'go' && card && P.r < 0.55 && Math.abs(P.c - 4) < 0.9) end(true);
+  }
+  function sc(c, r) { return { x: W * 0.37 + ((c - P.c) - (r - P.r)) * HW, y: H * 0.7 + ((c - P.c) + (r - P.r)) * HH }; }
+  function poly(p, col) { g.fillStyle = col; g.beginPath(); p.forEach(function (q, i) { if (i) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); }); g.closePath(); g.fill(); }
+  function box(c, r, hw, hd, z, h, top, left, right) { var a = sc(c - hw, r - hd), d = sc(c + hw, r - hd), e = sc(c + hw, r + hd), k = sc(c - hw, r + hd), u = z + h; poly([[k.x, k.y - z], [e.x, e.y - z], [e.x, e.y - u], [k.x, k.y - u]], left); poly([[e.x, e.y - z], [d.x, d.y - z], [d.x, d.y - u], [e.x, e.y - u]], right); poly([[a.x, a.y - u], [d.x, d.y - u], [e.x, e.y - u], [k.x, k.y - u]], top); }
+  function disc(c, r, rx, col) { var p = sc(c, r); g.fillStyle = col; g.beginPath(); g.ellipse(p.x, p.y, rx, rx / 2, 0, 0, 7); g.fill(); }
+  function man() {
+    var p = sc(P.c, P.r), s = Math.sin(P.w) * 4; disc(P.c, P.r, 14, 'rgba(0,0,0,.28)'); if (inv > 0 && Math.floor(inv * 10) % 2) return; g.save(); g.translate(p.x, p.y); g.scale(P.f, 1);
+    g.fillStyle = '#26314a'; g.fillRect(-8, -16 + Math.max(0, s), 7, 16 - Math.max(0, s)); g.fillRect(1, -16 + Math.max(0, -s), 7, 16 - Math.max(0, -s)); g.fillStyle = suit; g.fillRect(-11, -37, 22, 23); g.fillStyle = '#fff'; g.fillRect(-3, -37, 8, 11); g.fillStyle = '#C8102E'; g.fillRect(0, -36, 3, 13); g.fillStyle = '#d9a06e'; g.fillRect(-8, -53, 17, 16); g.fillStyle = '#3a2618'; g.fillRect(-9, -57, 18, 7); g.fillRect(-9, -55, 5, 11); g.fillStyle = '#14213a'; g.fillRect(4, -47, 3, 3); g.restore();
+  }
+  function thing(k, c, r) {
+    var p = sc(c, r);
+    if (k === 'D') { box(c, r, 0.46, 0.4, 0, 22, '#d8b98a', '#a5804d', '#8d6b3c'); box(c, r - 0.1, 0.2, 0.05, 22, 17, '#39465f', '#14213a', '#26314a'); }
+    if (k === 'P') { box(c, r, 0.2, 0.2, 0, 14, '#c96f4a', '#a9522f', '#8f4325'); g.fillStyle = '#2f8a57'; [[0, -34, 12], [-9, -24, 10], [9, -24, 10]].forEach(function (q) { g.beginPath(); g.arc(p.x + q[0], p.y + q[1], q[2], 0, 7); g.fill(); }); }
+    if (k === 'W') { box(c, r, 0.24, 0.24, 0, 30, '#fff', '#d5dae4', '#b8c0cf'); box(c, r, 0.17, 0.17, 30, 18, '#bfe4ff', '#7fc2ee', '#5fa8d8'); }
+  }
+  function copier(e) { box(e.c, e.r, 0.42, 0.42, 0, 34, e.n < 0.5 ? '#ffd04d' : '#f3f5f9', '#c3c9d6', '#a5adbd'); box(e.c + e.d * 0.2, e.r, 0.12, 0.3, 34, 4, '#004AA0', '#00357a', '#00357a'); }
+  function draw() {
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#0f2146'; g.fillRect(0, 0, W, H); var r, c, p;
+    for (r = -1; r < R + 1; r++) { var a = sc(-0.5, r - 0.5), q = sc(-0.5, r + 0.5); if (r >= 0 && r < R) { poly([[a.x, a.y], [q.x, q.y], [q.x, q.y - 78], [a.x, a.y - 78]], '#8ea2c6'); if (r % 2) poly([[a.x - 6, a.y - 24], [q.x + 6, q.y - 30], [q.x + 6, q.y - 66], [a.x - 6, a.y - 60]], '#ffe19a'); } }
+    var w1 = sc(-0.5, -0.5), w2 = sc(C - 0.5, -0.5), e1 = sc(3.4, -0.5), e2 = sc(4.6, -0.5); poly([[w1.x, w1.y], [w2.x, w2.y], [w2.x, w2.y - 78], [w1.x, w1.y - 78]], '#aebcd8'); poly([[e1.x, e1.y], [e2.x, e2.y], [e2.x, e2.y - 64], [e1.x, e1.y - 64]], card ? '#1f9a55' : '#C8102E'); g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.moveTo((e1.x + e2.x) / 2, (e1.y + e2.y) / 2); g.lineTo((e1.x + e2.x) / 2, (e1.y + e2.y) / 2 - 64); g.stroke();
+    for (r = 0; r < R; r++) for (c = 0; c < C; c++) { p = sc(c, r); if (p.x < -50 || p.x > W + 50 || p.y < -40 || p.y > H + 40) continue; poly([[p.x, p.y - HH], [p.x + HW, p.y], [p.x, p.y + HH], [p.x - HW, p.y]], map[r][c] === 'E' ? (card ? '#7fe0a6' : '#f0a3ae') : map[r][c] === 'B' ? (cpOn ? '#7fe0a6' : '#8fb4ea') : (r + c) % 2 ? '#dfe4ee' : '#d0d7e5'); }
+    en.forEach(function (e) { if (e.k === 'C') { disc(e.c, e.r, 23, '#6b4326'); disc(e.c - 0.05, e.r - 0.05, 12, '#8a5a36'); } if (e.k === 'w') { var v = wet(e, t), q = sc(e.c, e.r); disc(e.c, e.r, 25, v === 2 ? '#1e88e5' : v === 1 ? 'rgba(30,136,229,.45)' : 'rgba(30,136,229,.14)'); if (v === 2) { g.fillStyle = '#bfe4ff'; for (var z = 0; z < 3; z++) g.fillRect(q.x - 9 + z * 8, q.y - 70 + ((t * 120 + z * 23) % 66), 3, 11); } } });
+    var L = [{ z: P.c + P.r, d: man }]; map.forEach(function (row, rr) { row.forEach(function (k, cc) { if ('DPW'.indexOf(k) >= 0) L.push({ z: cc + rr, d: function () { thing(k, cc, rr); } }); }); });
+    en.forEach(function (e) { if (e.k === 'L') L.push({ z: e.c + e.r, d: function () { copier(e); } });
+      if (e.k === 'h') L.push({ z: e.c + e.r, d: function () { disc(e.c, e.r, 16, 'rgba(0,0,0,.25)'); box(e.c, e.r, 0.07, 0.07, 0, 12, '#333', '#333', '#222'); box(e.c, e.r, 0.27, 0.27, 12, 6, '#d8334c', '#a30d24', '#8b0b20'); box(e.c - 0.24, e.r, 0.05, 0.27, 18, 22, '#d8334c', '#a30d24', '#8b0b20'); } });
+      if (e.k === 'c') L.push({ z: e.c + e.r, d: function () { box(e.c, e.r, 0.3, 0.42, 4, 20, '#4d86dc', '#004AA0', '#00357a'); box(e.c, e.r, 0.2, 0.3, 24, 7, '#fff', '#d5dae4', '#c3c9d6'); } }); });
+    en.forEach(function (e) { if (e.k === 'M') L.push({ z: e.c + e.r, d: function () { var q = sc(e.c, e.r); disc(e.c, e.r, 15, 'rgba(0,0,0,.3)'); g.fillStyle = '#1d222e'; g.fillRect(q.x - 9, q.y - 18, 8, 18); g.fillRect(q.x + 1, q.y - 18, 8, 18); g.fillStyle = '#4a4f5e'; g.fillRect(q.x - 13, q.y - 43, 26, 27); g.fillStyle = '#fff'; g.fillRect(q.x - 4, q.y - 43, 8, 13); g.fillStyle = '#ffc94d'; g.fillRect(q.x - 1.5, q.y - 42, 3, 15); g.fillStyle = '#e3b48a'; g.fillRect(q.x - 9, q.y - 60, 18, 17); g.fillStyle = '#8b8f99'; g.fillRect(q.x - 10, q.y - 63, 20, 5); g.fillStyle = '#14213a'; g.fillRect(q.x - 6, q.y - 54, 4, 3); g.fillRect(q.x + 2, q.y - 54, 4, 3); if (e.mad) { g.fillStyle = '#C8102E'; g.font = 'bold 26px Georgia'; g.textAlign = 'center'; g.fillText('!', q.x, q.y - 70); } } }); });
+    if (!card) map.forEach(function (row, rr) { row.forEach(function (k, cc) { if (k === 'K') L.push({ z: cc + rr, d: function () { var q = sc(cc, rr), y = q.y - 26 + Math.sin(t * 4) * 4; disc(cc, rr, 13, 'rgba(0,0,0,.25)'); g.fillStyle = '#12733a'; g.fillRect(q.x - 11, y - 15, 22, 30); g.fillStyle = '#fff'; g.fillRect(q.x - 7, y - 10, 14, 11); g.fillRect(q.x - 7, y + 5, 14, 3); } }); }); });
+    notes.forEach(function (n) { L.push({ z: n.c + n.r, d: function () { var q = sc(n.c, n.r), y = q.y - 20 + Math.sin(t * 4 + n.c) * 4; disc(n.c, n.r, 9, 'rgba(0,0,0,.2)'); g.fillStyle = '#ffd400'; g.fillRect(q.x - 10, y - 10, 20, 20); g.fillStyle = '#8a7000'; g.fillRect(q.x - 6, y - 4, 12, 2); g.fillRect(q.x - 6, y + 1, 9, 2); } }); });
+    shots.forEach(function (s) { L.push({ z: s.c + s.r, d: function () { var q = sc(s.c, s.r); disc(s.c, s.r, 9, 'rgba(0,0,0,.25)'); g.save(); g.translate(q.x, q.y - 22); g.rotate(t * 9); g.fillStyle = '#fff'; g.strokeStyle = '#14213a'; g.lineWidth = 1.5; g.fillRect(-9, -11, 18, 22); g.strokeRect(-9, -11, 18, 22); g.restore(); } }); });
+    L.sort(function (x, y) { return x.z - y.z; }).forEach(function (o) { o.d(); });
+    if (joy) { g.strokeStyle = 'rgba(0,30,80,.6)'; g.lineWidth = 4; g.beginPath(); g.arc(joy.ox, joy.oy, 44, 0, 7); g.stroke(); g.fillStyle = 'rgba(0,74,160,.6)'; var jx = joy.x - joy.ox, jy = joy.y - joy.oy, jl = Math.max(1, Math.hypot(jx, jy)), k2 = Math.min(1, 44 / jl); g.beginPath(); g.arc(joy.ox + jx * k2, joy.oy + jy * k2, 18, 0, 7); g.fill(); }
+    var total = map.join().split('*').length - 1; $('hud').textContent = 'Hearts: ' + '♥'.repeat(Math.max(0, hearts)) + '   Sticky notes: ' + (total - notes.length) + ' of ' + total + '   Keycard: ' + (card ? 'yes' : 'no');
+  }
+  function loop(ts) { raf = requestAnimationFrame(loop); var dt = lt ? Math.min(0.04, (ts - lt) / 1000) : 0.016; lt = ts; if (state === 'go' && !QA.manual) upd(dt); draw(); }
+  function over(h) { $('ov').style.display = 'grid'; $('ov').innerHTML = '<div>' + h + '</div>'; }
+  function start() { reset(); state = 'go'; keys = {}; $('ov').style.display = 'none'; snd.ding(); }
+  function resume() { hazards(); P.c = cpMade.c; P.r = cpMade.r; hearts = 3; inv = 1.2; state = 'go'; keys = {}; $('ov').style.display = 'none'; snd.ding(); }
+  function end(win) {
+    state = 'end'; joy = null; if (!win) { over('<h2>Back to the break room</h2><p>You ran out of hearts. ' + (cpOn ? 'You reached the checkpoint, so you can start from there.' : 'Reach the blue checkpoint and you can restart from there.') + ' Skipping never hurts your progress.</p><div class="row mid">' + (cpOn ? '<button class="btn red" id="rc">Go from the checkpoint</button>' : '') + '<button class="btn ' + (cpOn ? 'line' : 'red') + '" id="rg">Start over</button><button class="btn line" id="rl">Skip it</button></div>'); }
+    else { var e = 1 + (notes.length ? 0 : 1) + (hits ? 0 : 1), p = fl(f.id), was = p.run, add = Math.max(0, e - was); S.hints = Math.min(12, S.hints + add); if (!was) S.suit = Math.min(6, S.suit + 1); p.run = Math.max(was, e); save(); topbar(); snd.win(); suit = SUITS[S.suit][1]; over('<h2>You made the elevator</h2><p>' + (add ? 'You earned <b>' + add + ' hint' + (add > 1 ? 's' : '') + '</b>. ' : 'You already earned these hints. ') + 'A hint removes two wrong answers on any floor question.' + (was ? '' : '<br>New suit: <b>' + SUITS[S.suit][0] + '</b>.') + '</p><p class="small">Finish: 1 hint. Every sticky note: 1 more. No hits: 1 more.</p><div class="row mid"><button class="btn red" id="rl">Back to the floor</button><button class="btn line" id="rg">Run again</button></div>'); }
+    if ($('rc')) $('rc').onclick = resume; $('rg').onclick = start; $('rl').onclick = function () { floor(f.id); };
+  }
+  function pause() { if (state === 'go') { state = 'pause'; keys = {}; joy = null; over('<h2>Paused</h2><button class="btn red" id="rs2">Keep going</button>'); $('rs2').onclick = function () { state = 'go'; $('ov').style.display = 'none'; }; } }
+  function kd(e) { var k = e.key.length === 1 ? e.key.toLowerCase() : e.key; if (state === 'go' && /^(Arrow|[wasd]$)/.test(k)) { e.preventDefault(); keys[k] = true; } if (k === 'p' || k === 'Escape') pause(); } function ku(e) { keys[e.key.length === 1 ? e.key.toLowerCase() : e.key] = false; }
+  function cp(e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; }
+  cv.addEventListener('pointerdown', function (e) { e.preventDefault(); if (state !== 'go') return; var p = cp(e); joy = { id: e.pointerId, ox: p.x, oy: p.y, x: p.x, y: p.y }; try { cv.setPointerCapture(e.pointerId); } catch (x) { } }); cv.addEventListener('pointermove', function (e) { if (joy && joy.id === e.pointerId) { var p = cp(e); joy.x = p.x; joy.y = p.y; } }); function ju(e) { if (joy && joy.id === e.pointerId) joy = null; } cv.addEventListener('pointerup', ju); cv.addEventListener('pointercancel', ju);
+  function vis() { if (document.hidden) pause(); }
+  window.addEventListener('keydown', kd); window.addEventListener('keyup', ku); document.addEventListener('visibilitychange', vis); $('ps').onclick = pause;
+  leave = function () { cancelAnimationFrame(raf); window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku); document.removeEventListener('visibilitychange', vis); QA.run = null; };
+  reset(); over('<h2>Hallway Run</h2><p>Find the <b>green keycard</b>, then get to the elevator. It stays locked without the card.</p><p class="small">Copiers glow yellow right before they fire. Ceiling leaks turn on and off, so time your move.' + (f.id > 2 ? ' Managers chase you if they see you. You are faster, and you can hide behind desks and plants.' : '') + ' The blue strip is a checkpoint.</p><button class="btn red" id="rg">Start</button>'); $('rg').onclick = start; raf = requestAnimationFrame(loop);
+  QA.run = function () { return { P: P, en: en, shots: shots, hearts: hearts, state: state, map: map, notes: notes, keys: keys, step: upd, tick: tick, free: free, move: move, t: t, card: card, inv: inv, hits: hits, cpOn: cpOn }; };
+}
+var QA = { run: null, calc: function () { return last; }, state: function () { return S; }, floors: FLOORS, tests: PRACTICE, gen: GEN, LV: LV };
+window.__intern = QA;
+title();
+
+})();
+</script>
+</body>
+</html>
